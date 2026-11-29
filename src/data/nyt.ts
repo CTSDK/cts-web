@@ -1,6 +1,7 @@
 // Nye, forseglede sæt (lagernumre N-<sætnr>). Genereret af Claude 27-11-2026 fra cts-app → "Nyt LEGO lager".
 // Navn, år og antal dele fra Rebrickable; tema og undertema fra Brickset. Antal = købt pr. 27-11-2026 (opdateres, når der sælges).
-export interface NytSaet { no: string; sku: string; name: string; theme: string; sub: string; year: number; pieces: number | null; stock: number; gwp: boolean; reward: boolean }
+// Tilføjet 29-11-2026: 77092, 40789, 40916 (køb 11-03-2026) og 21350, 40912 (køb 07-07-2026) fra "Nyt LEGO lager"; dele fra Rebrickable.
+export interface NytSaet { no: string; sku: string; name: string; theme: string; sub: string; year: number; pieces: number | null; stock: number; gwp: boolean; reward: boolean; gwpMonth?: string }
 export const nyeSaet: NytSaet[] = [
  {
   "no": "40910",
@@ -649,5 +650,67 @@ export const nyeSaet: NytSaet[] = [
   "stock": 3,
   "gwp": false,
   "reward": false
+ },
+ {
+  "no": "77092",
+  "sku": "N-77092",
+  "name": "Great Deku Tree 2-in-1",
+  "theme": "zelda",
+  "sub": "Miscellaneous",
+  "year": 2024,
+  "pieces": 2500,
+  "stock": 1,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "40789",
+  "sku": "N-40789",
+  "name": "Flying Moon Car",
+  "theme": "ideas",
+  "sub": "Promotional",
+  "year": 2025,
+  "pieces": 211,
+  "stock": 1,
+  "gwp": false,
+  "reward": true
+ },
+ {
+  "no": "40916",
+  "sku": "N-40916",
+  "name": "Floral Picture Frame",
+  "theme": "botanicals",
+  "sub": "Promotional",
+  "year": 2026,
+  "pieces": 310,
+  "stock": 1,
+  "gwp": true,
+  "reward": false,
+  "gwpMonth": "2026-03"
+ },
+ {
+  "no": "21350",
+  "sku": "N-21350",
+  "name": "Jaws",
+  "theme": "ideas",
+  "sub": "Licensed",
+  "year": 2024,
+  "pieces": 1497,
+  "stock": 2,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "40912",
+  "sku": "N-40912",
+  "name": "Sea Serpent",
+  "theme": "ideas",
+  "sub": "Promotional",
+  "year": 2026,
+  "pieces": 241,
+  "stock": 1,
+  "gwp": true,
+  "reward": false,
+  "gwpMonth": "2026-07"
  }
 ];

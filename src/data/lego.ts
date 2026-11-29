@@ -48,6 +48,8 @@ export const themes: Theme[] = [
   { slug: 'seasonal', name: { en: 'Seasonal', de: 'Saisonal' }, mono: 'SE', color: 'var(--red)' },
   { slug: 'technic', name: { en: 'Technic', de: 'Technic' }, mono: 'TE', color: 'var(--navy)' },
   { slug: 'brickheadz', name: { en: 'BrickHeadz', de: 'BrickHeadz' }, mono: 'BH', color: 'var(--orange)' },
+  { slug: 'botanicals', name: { en: 'Botanicals', de: 'Botanicals' }, mono: 'BT', color: '#4b7a2e' },
+  { slug: 'zelda', name: { en: 'The Legend of Zelda™', de: 'The Legend of Zelda™' }, mono: 'ZE', color: '#2f7f86' },
 ];
 
 export interface LegoSet {
@@ -167,10 +169,13 @@ export const sets: LegoSet[] = [
 ];
 
 // Nye, forseglede sæt: genereret liste i nyt.ts (kun fakta fra Rebrickable/Brickset – ingen salgstekst opfundet)
-const nytTekst = (gave: boolean, reward: boolean): { intro: T; text: T; included: Record<Lang, string[]> } => ({
+// Gave-måned (gwpMonth "ÅÅÅÅ-MM") = købsdatoen i "Nyt LEGO køb"; uden = november 2026 (første køb 20.–27.11).
+const maaned = (ym: string | undefined, lang: Lang) =>
+  new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ym ?? '2026-11'}-01T00:00:00Z`));
+const nytTekst = (gave: boolean, reward: boolean, ym?: string): { intro: T; text: T; included: Record<Lang, string[]> } => ({
   intro: { en: 'New and factory sealed – never opened.', de: 'Neu und original versiegelt – nie geöffnet.' },
   text: gave
-    ? { en: 'This set is new and sealed. It was a LEGO gift with purchase in November 2026.', de: 'Dieses Set ist neu und versiegelt. Es war im November 2026 eine LEGO Gratisbeigabe.' }
+    ? { en: `This set is new and sealed. It was a LEGO gift with purchase in ${maaned(ym, 'en')}.`, de: `Dieses Set ist neu und versiegelt. Es war im ${maaned(ym, 'de')} eine LEGO Gratisbeigabe.` }
     : reward
       ? { en: 'This set is new and sealed. It is a LEGO Insiders reward.', de: 'Dieses Set ist neu und versiegelt. Es ist eine LEGO Insiders-Prämie.' }
       : { en: 'This set is new and sealed in its original box – never opened.', de: 'Dieses Set ist neu und im Originalkarton versiegelt – nie geöffnet.' },
@@ -180,7 +185,7 @@ const nytTekst = (gave: boolean, reward: boolean): { intro: T; text: T; included
 nyeSaet.forEach((n) => sets.push({
   no: n.no, sku: n.sku, name: n.name, theme: n.theme, subtheme: n.sub ? { en: n.sub, de: n.sub } : undefined,
   year: n.year, pieces: n.pieces ?? undefined, minifigs: [], hideMinifigs: true, condition: 10, sealed: true, stock: n.stock,
-  ...nytTekst(n.gwp, n.reward),
+  ...nytTekst(n.gwp, n.reward, n.gwpMonth),
 }));
 
 export const setsIn = (slug: string) => sets.filter((s) => s.theme === slug);
