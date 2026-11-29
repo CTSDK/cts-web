@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import { t, href, asset, type Lang } from '../../i18n/ui';
 import { themes, setsIn, sets, themeOf } from '../../data/lego';
-// Søgning (Thomas 29-11): kun navn og sætnummer – temaer findes i cirklerne.
+// Søgning (Thomas 29-11): navn, sætnummer, tema og undertema.
 const found = [...sets].sort((a, b) => a.no.localeCompare(b.no, 'en', { numeric: true }));
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -26,11 +26,11 @@ const { lang } = Astro.props;
     <div class="panel" id="lego-hits" hidden>
       <ul class="hits">
         {found.map((s) => (
-          <li data-q={`${s.no} ${s.name}`.toLowerCase()}>
+          <li data-q={`${s.no} ${s.name} ${themeOf(s.theme).name[lang]} ${s.subtheme?.[lang] ?? ''}`.toLowerCase()}>
             <a href={href(lang, `lego/${s.no}`)}>
               <span class="no">{s.no}</span>
               <span class="nm">{s.name}</span>
-              <span class="th">{themeOf(s.theme).name[lang]}</span>
+              <span class="th">{themeOf(s.theme).name[lang]}{s.subtheme ? ` · ${s.subtheme[lang]}` : ''}</span>
               <span class:list={['cd', { sealed: s.sealed }]}>{t(lang, s.sealed ? 'cond.sealed' : 'cond.used')}</span>
             </a>
           </li>
@@ -63,7 +63,7 @@ const { lang } = Astro.props;
 </Base>
 
 <script>
-  // Søg mens man skriver: navn eller sætnummer (dele af ord tæller). Tomt felt → tema-cirklerne igen.
+  // Søg mens man skriver: navn, sætnummer, tema eller undertema (dele af ord tæller). Tomt felt → tema-cirklerne igen.
   const q = document.getElementById('lego-q') as HTMLInputElement;
   const hits = document.getElementById('lego-hits')!;
   const themesBox = document.getElementById('lego-themes')!;
