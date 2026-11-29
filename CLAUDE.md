@@ -4,6 +4,8 @@ Hjemmeside for **Copenhagen Treasures & Services (CTS)**. Astro, udgives via Git
 https://ctsdk.github.io/cts-web/ (EN på `/`, DE på `/de/`).
 
 **Læs først:** `docs/noter/web.md` – hvordan siden ER nu, og hvad der er NÆSTE.
+**Rutine (29-11):** ved start tjekkes cts-app → "Nyt LEGO lager" mod `src/data/nyt.ts` med `node scripts/tjek-nyt.mjs <fil>`.
+Fuld beskrivelse: `CTSDK/cts-app` → `docs/noter/web.md` → "Rutine".
 
 ## Faste regler
 - **Byg aldrig før Thomas har sagt ja.** Foreslå, vis skærmbilleder, vent på ja.

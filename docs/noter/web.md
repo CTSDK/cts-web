@@ -51,7 +51,7 @@ Kontakt: "CTS mail – coming soon".
 ## NÆSTE (forslag – kræver Thomas' ja)
 1. Fotos af kasserne til de nye sæt (Thomas tager dem i appen) → galleri. Priser først når sættene er udgået (mål ≥ vejl. +30 %).
 2. Købsknapper (eBay-links eller webshop). Evt. ny tekst øverst på LEGO-siden ("Used, complete sets…" – nu også nye sæt).
-3. Antal på lager: regenerér `src/data/nyt.ts`, når der sælges (senere automatisk fra arket).
+3. Antal på lager og nye sæt: rutine fra 29-11 – `scripts/tjek-nyt.mjs` ved hver samtale (se cts-app → docs/noter/web.md → "Rutine").
 4. Retro Design-siden, CTS-mail, egne tema-fotos, Copenhagen Services, eget domæne, webshop.
 
 ## Noter til cts-app
