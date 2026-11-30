@@ -8,6 +8,7 @@
 // Kilde for 75135: cts-app → Lager (stand 9, æske) og "261118 Sortering" (alle dele fundet).
 import type { Lang } from '../i18n/ui';
 import { nyeSaet } from './nyt';
+import { nytFotos } from './nyt-fotos';
 
 type T = Record<Lang, string>;
 
@@ -184,7 +185,7 @@ const nytTekst = (gave: boolean, reward: boolean, ym?: string): { intro: T; text
 
 nyeSaet.forEach((n) => sets.push({
   no: n.no, sku: n.sku, name: n.name, theme: n.theme, subtheme: n.sub ? { en: n.sub, de: n.sub } : undefined,
-  year: n.year, pieces: n.pieces ?? undefined, minifigs: [], hideMinifigs: true, condition: 10, sealed: true, stock: n.stock,
+  year: n.year, pieces: n.pieces ?? undefined, minifigs: [], hideMinifigs: true, condition: 10, sealed: true, stock: n.stock, photos: nytFotos(n.no),
   ...nytTekst(n.gwp, n.reward, n.gwpMonth),
 }));
 

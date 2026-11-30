@@ -1,5 +1,6 @@
 // Nye, forseglede sæt (lagernumre N-<sætnr>). Genereret af Claude 27-11-2026 fra cts-app → "Nyt LEGO lager".
 // Navn, år og antal dele fra Rebrickable; tema og undertema fra Brickset. Antal = købt pr. 27-11-2026 (opdateres, når der sælges).
+// 30-11-2026: 77257 dele rettet 294 → 287 (står på kassen, Thomas' foto).
 // Tilføjet 29-11-2026: 77092, 40789, 40916 (køb 11-03-2026) og 21350, 40912 (køb 07-07-2026) fra "Nyt LEGO lager"; dele fra Rebrickable.
 export interface NytSaet { no: string; sku: string; name: string; theme: string; sub: string; year: number; pieces: number | null; stock: number; gwp: boolean; reward: boolean; gwpMonth?: string }
 export const nyeSaet: NytSaet[] = [
@@ -478,7 +479,7 @@ export const nyeSaet: NytSaet[] = [
   "theme": "speed-champions",
   "sub": "McLaren",
   "year": 2026,
-  "pieces": 294,
+  "pieces": 287,
   "stock": 2,
   "gwp": false,
   "reward": false
