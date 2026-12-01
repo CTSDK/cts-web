@@ -3,6 +3,7 @@
 // 30-11-2026: 77257 dele rettet 294 → 287 (står på kassen, Thomas' foto).
 // Tilføjet 29-11-2026: 77092, 40789, 40916 (køb 11-03-2026) og 21350, 40912 (køb 07-07-2026) fra "Nyt LEGO lager"; dele fra Rebrickable.
 // Tilføjet 01-12-2026: 30724, 76424, 76451 (BR-mærker) og 76917, 76920, 76934, 76935 (egen samling) fra "Nyt LEGO lager"; dele fra Rebrickable.
+// 01-12-2026: dele rettet efter kassen (Thomas' fotos): 76451 640 → 639, 21348 3747 → 3745, 6671142 → 150, 6671145 → 135.
 export interface NytSaet { no: string; sku: string; name: string; theme: string; sub: string; year: number; pieces: number | null; stock: number; gwp: boolean; reward: boolean; gwpMonth?: string }
 export const nyeSaet: NytSaet[] = [
  {
@@ -252,7 +253,7 @@ export const nyeSaet: NytSaet[] = [
   "theme": "ideas",
   "sub": "Licensed",
   "year": 2024,
-  "pieces": 3747,
+  "pieces": 3745,
   "stock": 3,
   "gwp": false,
   "reward": false
@@ -384,7 +385,7 @@ export const nyeSaet: NytSaet[] = [
   "theme": "promotional",
   "sub": "",
   "year": 2026,
-  "pieces": null,
+  "pieces": 150,
   "stock": 1,
   "gwp": false,
   "reward": true
@@ -408,7 +409,7 @@ export const nyeSaet: NytSaet[] = [
   "theme": "seasonal",
   "sub": "Christmas",
   "year": 2026,
-  "pieces": null,
+  "pieces": 135,
   "stock": 1,
   "gwp": false,
   "reward": true
@@ -746,7 +747,7 @@ export const nyeSaet: NytSaet[] = [
   "theme": "harry-potter",
   "sub": "Prisoner of Azkaban",
   "year": 2025,
-  "pieces": 640,
+  "pieces": 639,
   "stock": 1,
   "gwp": false,
   "reward": false

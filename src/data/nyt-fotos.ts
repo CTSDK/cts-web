@@ -1,17 +1,33 @@
 // Fotos af de nye, forseglede sæt (Thomas' egne fotos fra appen → Drive CTS/Lager/Nyt LEGO/<lagernr>/).
 // Gjort mindre (1600 px, miniature 240 px) og EXIF/GPS fjernet. 01 = kassens forside, 02 = bagside.
-// Tilføjet 30-11-2026: Speed Champions (6 sæt).
+// Tilføjet 30-11-2026: Speed Champions (6 sæt). 01-12-2026: 16 sæt mere (21348 med 3 fotos; foto 04 meget uskarpt – ikke brugt).
 const forBag = (w1: number, h1: number, w2: number, h2: number) => [
   { n: '01', w: w1, h: h1, alt: { en: 'The box, front', de: 'Der Karton, Vorderseite' } },
   { n: '02', w: w2, h: h2, alt: { en: 'The box, back', de: 'Der Karton, Rückseite' } },
 ];
-const raa: Record<string, ReturnType<typeof forBag>> = {
+const raa: Record<string, { n: string; w: number; h: number; alt: { en: string; de: string } }[]> = {
   '76924': forBag(1600, 895, 1600, 901),
   '77253': forBag(1600, 948, 1600, 880),
   '77255': forBag(1600, 897, 1600, 918),
   '77256': forBag(1600, 856, 1600, 901),
   '77257': forBag(1600, 901, 1600, 923),
   '77259': forBag(1600, 931, 1600, 925),
+  '76451': forBag(1600, 1086, 1600, 1085),
+  '76424': forBag(1600, 908, 1600, 856),
+  '30724': forBag(1408, 1600, 1475, 1600),
+  '76934': forBag(1600, 895, 1600, 862),
+  '76920': forBag(1600, 925, 1600, 903),
+  '76935': forBag(1600, 893, 1600, 869),
+  '76917': forBag(1600, 854, 1600, 881),
+  '6671142': forBag(1600, 1511, 1522, 1600),
+  '6671145': forBag(1600, 1443, 1600, 1583),
+  '40918': forBag(1600, 1480, 1600, 1520),
+  '40914': forBag(1230, 1600, 1172, 1600),
+  '76467': forBag(1130, 1600, 1154, 1600),
+  '40789': forBag(1600, 907, 1600, 912),
+  '40912': forBag(1600, 1449, 1600, 1457),
+  '40916': forBag(1600, 1497, 1600, 1512),
+  '21348': [...forBag(1155, 1600, 1120, 1600), { n: '03', w: 939, h: 1600, alt: { en: 'The box, side', de: 'Der Karton, Seite' } }],
 };
 export const nytFotos = (no: string) =>
   raa[no]?.map((p) => ({ file: `img/lego/${no}/${p.n}.jpg`, thumb: `img/lego/${no}/t-${p.n}.jpg`, w: p.w, h: p.h, alt: p.alt }));
