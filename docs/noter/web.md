@@ -1,12 +1,14 @@
 # CTS Web – status og næste skridt
 
-Sidst opdateret: 30-11-2026. Live: https://ctsdk.github.io/cts-web/ (seneste udgivelse `f611325`, grøn). Den fulde, opdaterede note: `CTSDK/cts-app` → `docs/noter/web.md`.
+Sidst opdateret: 01-12-2026. Live: https://ctsdk.github.io/cts-web/ (seneste udgivelse `4e3628e`, grøn). Den fulde, opdaterede note: `CTSDK/cts-app` → `docs/noter/web.md`.
 
 **27-11:** 54 nye, forseglede sæt (lagernumre N-sætnr, data `src/data/nyt.ts`, sider `src/pages/lego/[no].astro`) uden pris/fotos;
 stand-mærke New, sealed / Used på alle sider; 25 tema-cirkler; temaside `/lego/theme/<slug>/` ved flere sæt. Thomas har set det live.
 **29-11:** 5 nye sæt (i alt 59), søgefelt på LEGO-siden, `scripts/tjek-nyt.mjs`.
 **30-11:** fotos (kassens forside først, så bagside) på de 6 Speed Champions-sæt – data `src/data/nyt-fotos.ts`, billeder `public/img/lego/<sætnr>/`.
 Swipe på det store billede skifter foto (alle sæt) – testet af Thomas på iPhone. 77257 dele rettet til 287 (kassen).
+**01-12:** 7 nye sæt (i alt **66**, arket og web ens). Fotos på 16 sæt mere (i alt **22** med galleri; 21348 har 3 fotos). Dele rettet efter kassen:
+76451 → 639, 21348 → 3745, 6671142 → 150, 6671145 → 135. Næste: fotos af de øvrige 44 nye sæt.
 Den fulde note (regler, teknik, fast måde for nyt sæt og fotos) ligger i `CTSDK/cts-app` → `docs/noter/web.md`.
 
 ## Sådan er siden NU (bygget, testet og lagt ud)
