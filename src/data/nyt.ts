@@ -2,6 +2,7 @@
 // Navn, år og antal dele fra Rebrickable; tema og undertema fra Brickset. Antal = købt pr. 27-11-2026 (opdateres, når der sælges).
 // 30-11-2026: 77257 dele rettet 294 → 287 (står på kassen, Thomas' foto).
 // Tilføjet 29-11-2026: 77092, 40789, 40916 (køb 11-03-2026) og 21350, 40912 (køb 07-07-2026) fra "Nyt LEGO lager"; dele fra Rebrickable.
+// Tilføjet 01-12-2026: 30724, 76424, 76451 (BR-mærker) og 76917, 76920, 76934, 76935 (egen samling) fra "Nyt LEGO lager"; dele fra Rebrickable.
 export interface NytSaet { no: string; sku: string; name: string; theme: string; sub: string; year: number; pieces: number | null; stock: number; gwp: boolean; reward: boolean; gwpMonth?: string }
 export const nyeSaet: NytSaet[] = [
  {
@@ -713,5 +714,89 @@ export const nyeSaet: NytSaet[] = [
   "gwp": true,
   "reward": false,
   "gwpMonth": "2026-07"
+ },
+ {
+  "no": "30724",
+  "sku": "N-30724",
+  "name": "Dumbledore's Office with Harry Potter paper bag",
+  "theme": "harry-potter",
+  "sub": "Chamber of Secrets",
+  "year": 2026,
+  "pieces": 42,
+  "stock": 1,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "76424",
+  "sku": "N-76424",
+  "name": "Flying Ford Anglia",
+  "theme": "harry-potter",
+  "sub": "Chamber of Secrets",
+  "year": 2024,
+  "pieces": 165,
+  "stock": 1,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "76451",
+  "sku": "N-76451",
+  "name": "Privet Drive: Aunt Marge's Visit",
+  "theme": "harry-potter",
+  "sub": "Prisoner of Azkaban",
+  "year": 2025,
+  "pieces": 640,
+  "stock": 1,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "76917",
+  "sku": "N-76917",
+  "name": "2 Fast 2 Furious Nissan Skyline GT-R (R34)",
+  "theme": "speed-champions",
+  "sub": "",
+  "year": 2023,
+  "pieces": 319,
+  "stock": 2,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "76920",
+  "sku": "N-76920",
+  "name": "Ford Mustang Dark Horse",
+  "theme": "speed-champions",
+  "sub": "",
+  "year": 2024,
+  "pieces": 347,
+  "stock": 1,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "76934",
+  "sku": "N-76934",
+  "name": "Ferrari F40",
+  "theme": "speed-champions",
+  "sub": "",
+  "year": 2024,
+  "pieces": 325,
+  "stock": 3,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "76935",
+  "sku": "N-76935",
+  "name": "NASCAR Next Gen Chevrolet Camaro ZL1",
+  "theme": "speed-champions",
+  "sub": "",
+  "year": 2024,
+  "pieces": 328,
+  "stock": 2,
+  "gwp": false,
+  "reward": false
  }
 ];
