@@ -1,7 +1,7 @@
 ---
 // Temaside: alle sæt i ét tema (bruges, når et tema har mere end ét sæt).
 import Base from '../../layouts/Base.astro';
-import { t, href, type Lang } from '../../i18n/ui';
+import { t, href, asset, type Lang } from '../../i18n/ui';
 import { themeOf, setsIn, formatPrice } from '../../data/lego';
 interface Props { lang: Lang; slug: string; }
 const { lang, slug } = Astro.props;
@@ -20,7 +20,8 @@ const ss = setsIn(slug);
     <ul class="cards">
       {ss.map((s) => (
         <li>
-          <a class="card" href={href(lang, `lego/${s.no}`)}>
+          <a class:list={['card', { 'has-pic': s.photos?.length }]} href={href(lang, `lego/${s.no}`)}>
+            {s.photos?.length ? <img class="pic" src={asset(s.photos[0].thumb)} alt={s.photos[0].alt[lang]} width={s.photos[0].w} height={s.photos[0].h} loading="lazy" /> : null}
             <span class="no">{s.no}</span>
             <span class="name">{s.name}</span>
             <span class:list={['cond', { sealed: s.sealed }]}>{t(lang, s.sealed ? 'cond.sealed' : 'cond.used')}</span>
@@ -42,6 +43,9 @@ const ss = setsIn(slug);
   .sub { font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; font-size: 1.05rem; text-align: center; margin: 0 0 1.6rem; }
   .cards { list-style: none; margin: 0 auto; padding: 0; max-width: 980px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
   .card { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 12px; background: #f1eee7; text-decoration: none; color: var(--ink); height: 100%; box-sizing: border-box; }
+  /* Prøve 02-12: kassens forside i højre side af kortet */
+  .card.has-pic { position: relative; padding-right: 46%; }
+  .pic { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 40%; max-height: calc(100% - 28px); object-fit: contain; border-radius: 6px; }
   .card:hover .name { color: var(--orange); }
   .no { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--navy); }
   .name { font-family: var(--font-serif); font-style: italic; font-size: 1.3rem; }
