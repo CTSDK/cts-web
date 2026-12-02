@@ -1,6 +1,6 @@
 # CTS Web – status og næste skridt
 
-Sidst opdateret: 01-12-2026. Live: https://ctsdk.github.io/cts-web/ (seneste udgivelse `4e3628e`, grøn). Den fulde, opdaterede note: `CTSDK/cts-app` → `docs/noter/web.md`.
+Sidst opdateret: 02-12-2026. Live: https://ctsdk.github.io/cts-web/ (seneste udgivelse `9280108`, grøn). Den fulde, opdaterede note: `CTSDK/cts-app` → `docs/noter/web.md`.
 
 **27-11:** 54 nye, forseglede sæt (lagernumre N-sætnr, data `src/data/nyt.ts`, sider `src/pages/lego/[no].astro`) uden pris/fotos;
 stand-mærke New, sealed / Used på alle sider; 25 tema-cirkler; temaside `/lego/theme/<slug>/` ved flere sæt. Thomas har set det live.
@@ -9,6 +9,10 @@ stand-mærke New, sealed / Used på alle sider; 25 tema-cirkler; temaside `/lego
 Swipe på det store billede skifter foto (alle sæt) – testet af Thomas på iPhone. 77257 dele rettet til 287 (kassen).
 **01-12:** 7 nye sæt (i alt **66**, arket og web ens). Fotos på 16 sæt mere (i alt **22** med galleri; 21348 har 3 fotos). Dele rettet efter kassen:
 76451 → 639, 21348 → 3745, 6671142 → 150, 6671145 → 135. Næste: fotos af de øvrige 44 nye sæt.
+**02-12:** fotos af 6 sæt mere (i alt **28**; 77117, 10351, 75373, 10367, 75412, 75400 – 01 forside, 02 bagside, 03/04 skrå); 10367 dele → 1201 (kassen).
+Pile ‹ › på galleriet (kun pc) + piletaster; forrige/næste sæt i temaet på sætsiden; søgefelt + kassebillede (t-01) i kortene på temasiderne;
+LEGO-siden: undertitel "Sealed, retired & complete sets" + ny tekst (EN+DE); temaer alfabetisk; Ninja slettet; tema-fotos Sonic + Icons (Balrog).
+Alt lagt ud efter Thomas' "læg det ud"; Thomas har set det live.
 Den fulde note (regler, teknik, fast måde for nyt sæt og fotos) ligger i `CTSDK/cts-app` → `docs/noter/web.md`.
 
 ## Sådan er siden NU (bygget, testet og lagt ud)
@@ -27,13 +31,11 @@ Farver/skrift: `src/styles/global.css`. Tekster EN+DE: `src/i18n/ui.ts`.
 - Retro-tekst: "Lamps, furniture and other Scandinavian classics." (brødskærere fjernet).
 - Ingen "Choose a department"-overskrift (fjernet efter ønske).
 
-**LEGO-siden** (`src/components/views/Lego.astro`, data i `src/data/lego.ts`):
-- Grå boks "Themes" med 11 runde tema-ikoner (som LEGO.com, men egne cirkler).
-- Star Wars: Thomas' foto af Obi-Wan i cockpittet, "1 SET", fører til 75135.
-- Castle: foto af borg 375, "Coming soon" (intet Castle-sæt endnu).
-- Games (DE "Spiele", 12. cirkel): Thomas' foto af Shave a Sheep-æsken (uden LEGO-logo), "1 SET", fører til 3845.
-- Bionicle (13. cirkel): Thomas' foto af vejledningens forside (IMG_9704), beskåret om masken – uden Bionicle-logo. "1 SET", fører til 70783.
-- Øvrige temaer: farvecirkel med forbogstaver, nedtonet, "Coming soon".
+**LEGO-siden** (`src/components/views/Lego.astro`, data i `src/data/lego.ts`): undertitel "Sealed, retired & complete sets", søgefelt,
+grå boks "Themes" med 28 runde tema-cirkler i **alfabetisk rækkefølge** (sorteres i Lego.astro efter navnet på sidens sprog).
+Foto-cirkler: Castle (375), Star Wars (Obi-Wan), Games (3845), Bionicle (70783), Sonic, Icons (Balrog) – Thomas' egne fotos, 480 px i `public/img/lego/themes/`.
+Øvrige: farvecirkel med forbogstaver; tomme temaer nedtonet "Coming soon". Temaside `LegoTheme.astro`: søgefelt + kort med kassens forside.
+Sætside `LegoSet.astro`: forrige/næste sæt i temaet; galleri med pile (pc) og swipe (telefon).
 
 **Salgsside 75135 Obi-Wan's Jedi Interceptor** (`src/components/views/LegoSet.astro`, `/lego/75135/`):
 - Pris **€60** (sat af Thomas). Stand 9/10, 215 dele, 2016, minifigurer Obi-Wan Kenobi + R4-P17.
@@ -54,14 +56,7 @@ Poser nye og uåbnede, vejledning som ny, Skull Spider med. Galleri 3 fotos fra 
 Kontakt: "CTS mail – coming soon".
 
 ## NÆSTE (forslag – kræver Thomas' ja)
-1. Fotos af kasserne til de øvrige nye sæt (Thomas tager dem i appen) → galleri, fast måde i cts-app → web.md. Priser først når sættene er udgået (mål ≥ vejl. +30 %).
-2. Købsknapper (eBay-links eller webshop). Evt. ny tekst øverst på LEGO-siden ("Used, complete sets…" – nu også nye sæt).
+1. Fotos af kasserne til de øvrige 38 nye sæt (Thomas tager dem i appen) → galleri, fast måde i cts-app → web.md. Priser først når sættene er udgået (mål ≥ vejl. +30 %).
+2. Flere tema-fotos (Thomas' egne fotos af kasser) – prøver først. Købsknapper (eBay-links eller webshop).
 3. Antal på lager og nye sæt: rutine fra 29-11 – `scripts/tjek-nyt.mjs` ved hver samtale (se cts-app → docs/noter/web.md → "Rutine").
-4. Retro Design-siden, CTS-mail, egne tema-fotos, Copenhagen Services, eget domæne, webshop.
-
-## Noter til cts-app
-cts-app's `docs/noter/web.md` er opdateret 30-11 (inkl. rutinen fra 29-11 og fotos).
-
-## Mangler at blive testet hos Thomas
-- iPhone-hjemmeskærmsikonet viste gammel udgave → løsning: slet ikonet og tilføj igen fra Safari.
-
+4. Retro Design-siden, CTS-mail, Copenhagen Services, eget domæne, webshop.
