@@ -229,7 +229,7 @@ export const nyeSaet: NytSaet[] = [
   "theme": "icons",
   "sub": "The Lord of the Rings",
   "year": 2025,
-  "pieces": 1202,
+  "pieces": 1201,
   "stock": 3,
   "gwp": false,
   "reward": false

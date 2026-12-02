@@ -5,6 +5,9 @@ const forBag = (w1: number, h1: number, w2: number, h2: number) => [
   { n: '01', w: w1, h: h1, alt: { en: 'The box, front', de: 'Der Karton, Vorderseite' } },
   { n: '02', w: w2, h: h2, alt: { en: 'The box, back', de: 'Der Karton, Rückseite' } },
 ];
+const skraa = (n: string, w: number, h: number, side: 'front' | 'back') => ({ n, w, h, alt: side === 'front'
+  ? { en: 'The box, front (angled)', de: 'Der Karton, Vorderseite (schräg)' }
+  : { en: 'The box, back (angled)', de: 'Der Karton, Rückseite (schräg)' } });
 const raa: Record<string, { n: string; w: number; h: number; alt: { en: string; de: string } }[]> = {
   '76924': forBag(1600, 895, 1600, 901),
   '77253': forBag(1600, 948, 1600, 880),
@@ -28,6 +31,13 @@ const raa: Record<string, { n: string; w: number; h: number; alt: { en: string; 
   '40912': forBag(1600, 1449, 1600, 1457),
   '40916': forBag(1600, 1497, 1600, 1512),
   '21348': [...forBag(1155, 1600, 1120, 1600), { n: '03', w: 939, h: 1600, alt: { en: 'The box, side', de: 'Der Karton, Seite' } }],
+  // 02-12-2026: 6 sæt (forside lige på først, så bagside, så skrå fotos)
+  '77117': forBag(1600, 1129, 1600, 1175),
+  '10351': [...forBag(1600, 1146, 1600, 1120), skraa('03', 1600, 1014, 'front'), skraa('04', 1600, 1003, 'back')],
+  '75373': [...forBag(1600, 1466, 1600, 1315), skraa('03', 1600, 1298, 'front')],
+  '10367': [...forBag(1600, 1097, 1600, 1112), skraa('03', 1600, 1027, 'front'), skraa('04', 1600, 993, 'back')],
+  '75412': [...forBag(1600, 1453, 1600, 1460), skraa('03', 1600, 1260, 'front'), skraa('04', 1600, 1288, 'back')],
+  '75400': [...forBag(1600, 1439, 1600, 1418), skraa('03', 1600, 1267, 'front'), skraa('04', 1600, 1222, 'back')],
 };
 export const nytFotos = (no: string) =>
   raa[no]?.map((p) => ({ file: `img/lego/${no}/${p.n}.jpg`, thumb: `img/lego/${no}/t-${p.n}.jpg`, w: p.w, h: p.h, alt: p.alt }));
