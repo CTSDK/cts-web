@@ -17,9 +17,12 @@ const ss = setsIn(slug);
     </nav>
     <h1>{th.name[lang]}<span class="dot">.</span></h1>
     <h2 class="sub">{t(lang, 'theme.sets')}</h2>
+    <div class="search">
+      <input id="theme-q" type="search" inputmode="search" autocomplete="off" placeholder={t(lang, 'theme.search')} aria-label={t(lang, 'theme.search')} />
+    </div>
     <ul class="cards">
       {ss.map((s) => (
-        <li>
+        <li data-q={`${s.no} ${s.name} ${s.subtheme?.[lang] ?? ''}`.toLowerCase()}>
           <a class:list={['card', { 'has-pic': s.photos?.length }]} href={href(lang, `lego/${s.no}`)}>
             {s.photos?.length ? <img class="pic" src={asset(s.photos[0].thumb)} alt={s.photos[0].alt[lang]} width={s.photos[0].w} height={s.photos[0].h} loading="lazy" /> : null}
             <span class="no">{s.no}</span>
@@ -30,9 +33,25 @@ const ss = setsIn(slug);
         </li>
       ))}
     </ul>
+    <p class="none" id="theme-none" hidden>{t(lang, 'lego.noHits')}</p>
     <p class="back"><a href={href(lang, 'lego')}>← {t(lang, 'set.back')}</a></p>
   </section>
 </Base>
+
+<script>
+  // Søg i temaet mens man skriver (nr., navn, undertema – dele af ord tæller)
+  const q = document.getElementById('theme-q') as HTMLInputElement;
+  const items = [...document.querySelectorAll<HTMLLIElement>('.cards li')];
+  const none = document.getElementById('theme-none')!;
+  const run = () => {
+    const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const li of items) { const ok = words.every((w) => li.dataset.q!.includes(w)); li.hidden = !ok; if (ok) n++; }
+    none.hidden = n > 0;
+  };
+  q.addEventListener('input', run);
+  run();
+</script>
 
 <style>
   .page { padding-top: 1.4rem; }
@@ -41,6 +60,11 @@ const ss = setsIn(slug);
   h1 { font-family: var(--font-serif); font-weight: 700; text-transform: none; color: var(--navy); font-size: clamp(2.8rem, 8vw, 5rem); margin: 2rem 0 0.4rem; text-align: center; }
   .dot { color: var(--orange); }
   .sub { font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; font-size: 1.05rem; text-align: center; margin: 0 0 1.6rem; }
+  .search { margin: 0 auto 1.4rem; max-width: 980px; }
+  .search input { width: 100%; box-sizing: border-box; padding: 14px 18px; font: inherit; font-size: 1.05rem; color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 999px; }
+  .search input:focus { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .none { text-align: center; color: var(--ink-soft); }
+  .cards li[hidden] { display: none; }
   .cards { list-style: none; margin: 0 auto; padding: 0; max-width: 980px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
   .card { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 12px; background: #f1eee7; text-decoration: none; color: var(--ink); height: 100%; box-sizing: border-box; }
   /* Prøve 02-12: kassens forside i højre side af kortet */

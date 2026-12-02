@@ -8,6 +8,11 @@ const { lang, no } = Astro.props;
 const s = getSet(no);
 const th = themeOf(s.theme);
 const paragraphs = s.text[lang].split('\n\n');
+// Forrige/næste sæt i samme tema (samme rækkefølge som temasiden; rundt fra sidste til første)
+const naboer = setsIn(th.slug);
+const pos = naboer.findIndex((x) => x.no === s.no);
+const forrige = naboer.length > 1 ? naboer[(pos - 1 + naboer.length) % naboer.length] : null;
+const naeste = naboer.length > 1 ? naboer[(pos + 1) % naboer.length] : null;
 ---
 <Base lang={lang} slug="lego" title={`${s.no} ${s.name}`} description={s.intro[lang]}>
   <section class="wrap page">
@@ -18,6 +23,14 @@ const paragraphs = s.text[lang].split('\n\n');
       <span aria-hidden="true">›</span>
       <span>{s.no}</span>
     </nav>
+
+    {forrige && naeste && (
+      <nav class="setnav" aria-label={th.name[lang]}>
+        <a class="sn-prev" href={href(lang, `lego/${forrige.no}`)} aria-label={`${t(lang, 'set.prev')}: ${forrige.no} ${forrige.name}`}><span class="sn-pil" aria-hidden="true">‹</span><span class="sn-txt"><b>{forrige.no}</b> {forrige.name}</span></a>
+        <span class="sn-pos">{pos + 1} {t(lang, 'set.of')} {naboer.length} · {th.name[lang]}</span>
+        <a class="sn-next" href={href(lang, `lego/${naeste.no}`)} aria-label={`${t(lang, 'set.next')}: ${naeste.no} ${naeste.name}`}><span class="sn-txt"><b>{naeste.no}</b> {naeste.name}</span><span class="sn-pil" aria-hidden="true">›</span></a>
+      </nav>
+    )}
 
     <div class="top">
       {s.photos && s.photos.length ? (
@@ -154,6 +167,21 @@ const paragraphs = s.text[lang].split('\n\n');
   .media-no { font-family: var(--font-display); font-size: clamp(4rem, 11vw, 8rem); line-height: 1; margin-right: 14%; }
   .media-name { font-family: var(--font-serif); font-style: italic; font-size: 1.6rem; margin: 0.4rem 14% 0 0; }
   .media-soon { position: absolute; left: 20px; bottom: 18px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; opacity: 0.75; }
+
+  /* Forrige/næste sæt i temaet */
+  .setnav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 0.7rem 0; border-bottom: 1px solid rgba(23, 20, 15, 0.25); margin-bottom: 1.2rem; }
+  .setnav a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
+  .setnav a:hover { color: var(--orange); }
+  .sn-next { justify-content: flex-end; text-align: right; }
+  .sn-pil { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--ink); font-size: 1.6rem; line-height: 1; padding-bottom: 3px; box-sizing: border-box; }
+  .setnav a:hover .sn-pil { border-color: var(--orange); }
+  .sn-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95rem; }
+  .sn-txt b { font-family: var(--font-label); font-weight: 500; letter-spacing: 0.06em; }
+  .sn-pos { font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; color: var(--ink-soft); text-align: center; }
+  @media (max-width: 560px) {
+    .setnav { grid-template-columns: auto 1fr auto; }
+    .sn-txt { display: none; }
+  }
 
   /* Fotogalleri */
   .gallery { display: flex; flex-direction: column; gap: 12px; }
