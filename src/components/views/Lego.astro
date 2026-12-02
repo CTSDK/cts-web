@@ -43,7 +43,7 @@ const { lang } = Astro.props;
     <div class="panel" id="lego-themes">
       <h2 class="panel-title">{t(lang, 'lego.themes')}</h2>
       <ul class="themes">
-        {themes.map((th) => { const ss = setsIn(th.slug); return ss.length ? (
+        {[...themes].sort((a, b) => a.name[lang].replace(/™/g, '').localeCompare(b.name[lang].replace(/™/g, ''), lang)).map((th) => { const ss = setsIn(th.slug); return ss.length ? (
           <li>
             <a class="theme on" href={href(lang, ss.length === 1 ? `lego/${ss[0].no}` : `lego/theme/${th.slug}`)} style={`--c: ${th.color}`}>
               <span class="circle">{th.photo ? <img class="ph" src={asset(th.photo)} alt="" width="480" height="480" /> : <span class="mono">{th.mono}</span>}<span class="tag">{ss.length === 1 ? t(lang, 'lego.new') : `${ss.length} ${t(lang, 'lego.sets')}`}</span></span>
