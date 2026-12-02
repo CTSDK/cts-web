@@ -17,6 +17,7 @@ const { lang } = Astro.props;
     </div>
 
     <h1>LEGO<span class="r">®</span><span class="dot">.</span></h1>
+    <p class="sub">{t(lang, 'lego.sub')}</p>
     <p class="lead">{t(lang, 'lego.lead')}</p>
 
     <div class="search">
@@ -91,6 +92,7 @@ const { lang } = Astro.props;
   h1 { font-family: var(--font-serif); font-weight: 700; text-transform: none; color: var(--navy); font-size: clamp(3.4rem, 9vw, 6rem); margin: 2.4rem 0 0.6rem; text-align: center; letter-spacing: 0.04em; }
   .r { font-size: 0.4em; vertical-align: super; }
   .dot { color: var(--orange); }
+  .sub { font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; font-size: 1.05rem; text-align: center; margin: 0 0 1.2rem; }
   .lead { text-align: center; font-size: 1.3rem; line-height: 1.6; color: var(--ink); max-width: 44rem; }
 
   /* Grå boks med temaer – som på LEGO.com */

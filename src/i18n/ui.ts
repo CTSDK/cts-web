@@ -33,6 +33,7 @@ export const ui = {
     'lego.title': 'LEGO® – sealed, retired & complete sets',
     'lego.text':
       'Every set is sorted and checked against its parts list before it is offered for sale. Our collection will be shown here soon. Until then you can find our sets on eBay.',
+    'lego.sub': 'Sealed, retired & complete sets',
     'lego.themes': 'Themes',
     'lego.lead': 'Factory-sealed sets and used, complete sets – many of them retired. Every used set is sorted and checked against its parts list before it is offered for sale.',
     'lego.choose': 'Choose a theme',
@@ -105,6 +106,7 @@ export const ui = {
     'door.services.text': 'Etwas Neues ist unterwegs.',
     'door.enter': 'Eintreten',
     'soon': 'Demnächst',
+    'lego.sub': 'Versiegelte, ausgelaufene & vollständige Sets',
     'lego.title': 'LEGO® – versiegelte, ausgelaufene & vollständige Sets',
     'lego.text':
       'Jedes Set wird sortiert und anhand der Teileliste geprüft, bevor es zum Verkauf angeboten wird. Unsere Sammlung wird hier bald gezeigt. Bis dahin finden Sie unsere Sets auf eBay.',
