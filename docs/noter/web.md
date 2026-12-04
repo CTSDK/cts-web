@@ -1,7 +1,7 @@
 # CTS Web – status og næste skridt
 
-Sidst opdateret: 04-12-2026. Live: https://ctsdk.github.io/cts-web/ (seneste udgivelse `f47742a`, grøn). **77 nye sæt** (arket og web ens), 28 med fotos.
-**04-12 lagt ud:** 11 nye sæt uden fotos, 40786 lager 2, tema-cirkler Creator + Pokémon. Næste: fotos af de øvrige 49 nye sæt. Den fulde, opdaterede note: `CTSDK/cts-app` → `docs/noter/web.md`.
+Sidst opdateret: 04-12-2026. Live: https://ctsdk.github.io/cts-web/ (seneste udgivelse `d6a1333`, grøn). **77 nye sæt** (arket og web ens), **45 med fotos**.
+**04-12 lagt ud:** 11 nye sæt, temaer Creator + Pokémon, tema-fotos HP/BrickHeadz/Icons, fotos på 17 sæt mere (6550800, 6605178 + 15 fra appen). `scripts/tjek-nyt.mjs` tjekker nu også fotos (input "N-xxx antal fotos", arkets kolonne R). Næste: fotos af de øvrige 32 nye sæt. Den fulde, opdaterede note: `CTSDK/cts-app` → `docs/noter/web.md`.
 
 **27-11:** 54 nye, forseglede sæt (lagernumre N-sætnr, data `src/data/nyt.ts`, sider `src/pages/lego/[no].astro`) uden pris/fotos;
 stand-mærke New, sealed / Used på alle sider; 25 tema-cirkler; temaside `/lego/theme/<slug>/` ved flere sæt. Thomas har set det live.
