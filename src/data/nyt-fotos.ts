@@ -41,6 +41,22 @@ const raa: Record<string, { n: string; w: number; h: number; alt: { en: string; 
   // 04-12-2026: point-gaverne Barracuda Seas og Fish Tank (nr. fra kassen).
   '6550800': [...forBag(1589, 1600, 1600, 1401), skraa('03', 1558, 1600, 'front'), skraa('04', 1600, 1408, 'back')],
   '6605178': [...forBag(1600, 1561, 1600, 1345), skraa('03', 1546, 1600, 'front')],
+  // 04-12-2026: 15 sæt med fotos fra appen (60445.02 og 76450.04 uskarpe – ikke brugt).
+  '60404': [...forBag(1600, 1178, 1600, 1213), skraa('03', 1600, 1060, 'front'), skraa('04', 1600, 1057, 'back')],
+  '60407': [...forBag(1600, 1411, 1600, 1427), skraa('03', 1600, 1206, 'front'), skraa('04', 1600, 1144, 'back')],
+  '60447': [...forBag(1600, 1547, 1600, 1572), skraa('03', 1600, 1371, 'front'), skraa('04', 1600, 1281, 'back')],
+  '60466': [...forBag(1600, 1168, 1600, 1121), skraa('03', 1600, 976, 'front'), skraa('04', 1600, 914, 'back')],
+  '60493': [...forBag(1600, 1571, 1600, 1424), skraa('03', 1600, 1281, 'front'), skraa('04', 1600, 1252, 'back')],
+  '40902': [...forBag(1600, 1145, 1600, 1239), skraa('03', 1600, 990, 'front'), skraa('04', 1600, 941, 'back')],
+  '40911': [...forBag(1600, 1199, 1600, 1172), skraa('03', 1600, 1072, 'front'), skraa('04', 1600, 1033, 'back')],
+  '40786': [...forBag(1600, 896, 1600, 920), skraa('03', 1600, 863, 'front'), skraa('04', 1600, 883, 'back')],
+  '6607198': [...forBag(1600, 1596, 1592, 1600), skraa('03', 1600, 1301, 'front'), skraa('04', 1600, 1429, 'back')],
+  '40795': [...forBag(1384, 1600, 1447, 1600), skraa('03', 1549, 1600, 'front'), skraa('04', 1600, 1556, 'back')],
+  '60445': [...forBag(1600, 913, 1600, 874), skraa('03', 1600, 805, 'back')],
+  '76450': [...forBag(1600, 1014, 1600, 1048), skraa('03', 1600, 874, 'front')],
+  '40910': [...forBag(1600, 1234, 1600, 1262), skraa('03', 1600, 1088, 'front'), skraa('04', 1600, 1156, 'back')],
+  '30718': [...forBag(1452, 1600, 1424, 1600)],
+  '30719': [...forBag(1415, 1600, 1437, 1600)],
 };
 export const nytFotos = (no: string) =>
   raa[no]?.map((p) => ({ file: `img/lego/${no}/${p.n}.jpg`, thumb: `img/lego/${no}/t-${p.n}.jpg`, w: p.w, h: p.h, alt: p.alt }));
