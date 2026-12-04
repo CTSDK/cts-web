@@ -4,6 +4,8 @@
 // Tilføjet 29-11-2026: 77092, 40789, 40916 (køb 11-03-2026) og 21350, 40912 (køb 07-07-2026) fra "Nyt LEGO lager"; dele fra Rebrickable.
 // Tilføjet 01-12-2026: 30724, 76424, 76451 (BR-mærker) og 76917, 76920, 76934, 76935 (egen samling) fra "Nyt LEGO lager"; dele fra Rebrickable.
 // 01-12-2026: dele rettet efter kassen (Thomas' fotos): 76451 640 → 639, 21348 3747 → 3745, 6671142 → 150, 6671145 → 135.
+// Tilføjet 04-12-2026: 11387, 30718, 30719, 40902, 40911, 5009044, 5009626, 40795, 76470, 40809, 76450 (køb 30-11 og 04-12) fra "Nyt LEGO lager"; dele fra Rebrickable
+// (5009044 findes ikke i Rebrickable → dele ukendt). 40786 lager 1 → 2.
 export interface NytSaet { no: string; sku: string; name: string; theme: string; sub: string; year: number; pieces: number | null; stock: number; gwp: boolean; reward: boolean; gwpMonth?: string }
 export const nyeSaet: NytSaet[] = [
  {
@@ -290,7 +292,7 @@ export const nyeSaet: NytSaet[] = [
   "sub": "Promotional",
   "year": 2025,
   "pieces": 214,
-  "stock": 1,
+  "stock": 2,
   "gwp": false,
   "reward": true
  },
@@ -796,6 +798,138 @@ export const nyeSaet: NytSaet[] = [
   "sub": "",
   "year": 2024,
   "pieces": 328,
+  "stock": 2,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "11387",
+  "sku": "N-11387",
+  "name": "Holiday House",
+  "theme": "icons",
+  "sub": "Winter Village Collection",
+  "year": 2026,
+  "pieces": 1354,
+  "stock": 4,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "30718",
+  "sku": "N-30718",
+  "name": "Cataclaws Snow Adventure",
+  "theme": "creator",
+  "sub": "Seasonal",
+  "year": 2026,
+  "pieces": 70,
+  "stock": 5,
+  "gwp": true,
+  "reward": false
+ },
+ {
+  "no": "30719",
+  "sku": "N-30719",
+  "name": "Go-Kart Racer",
+  "theme": "city",
+  "sub": "Racing",
+  "year": 2026,
+  "pieces": 48,
+  "stock": 5,
+  "gwp": true,
+  "reward": false
+ },
+ {
+  "no": "40902",
+  "sku": "N-40902",
+  "name": "Tribute to Leonardo da Vinci",
+  "theme": "promotional",
+  "sub": "Gift with Purchase",
+  "year": 2026,
+  "pieces": 251,
+  "stock": 5,
+  "gwp": true,
+  "reward": false
+ },
+ {
+  "no": "40911",
+  "sku": "N-40911",
+  "name": "Mini Pokémon Center",
+  "theme": "pokemon",
+  "sub": "Promotional",
+  "year": 2026,
+  "pieces": 233,
+  "stock": 1,
+  "gwp": false,
+  "reward": true
+ },
+ {
+  "no": "5009044",
+  "sku": "N-5009044",
+  "name": "Barracuda Seas",
+  "theme": "promotional",
+  "sub": "Insiders Reward",
+  "year": 2024,
+  "pieces": null,
+  "stock": 1,
+  "gwp": false,
+  "reward": true
+ },
+ {
+  "no": "5009626",
+  "sku": "N-5009626",
+  "name": "Fish Tank",
+  "theme": "promotional",
+  "sub": "Insiders Reward",
+  "year": 2025,
+  "pieces": 150,
+  "stock": 1,
+  "gwp": false,
+  "reward": true
+ },
+ {
+  "no": "40795",
+  "sku": "N-40795",
+  "name": "Luke Skywalker (Rebel Pilot)",
+  "theme": "brickheadz",
+  "sub": "Star Wars",
+  "year": 2025,
+  "pieces": 138,
+  "stock": 1,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "76470",
+  "sku": "N-76470",
+  "name": "Enchanted Flying Ford Anglia",
+  "theme": "harry-potter",
+  "sub": "Chamber of Secrets",
+  "year": 2026,
+  "pieces": 868,
+  "stock": 2,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "40809",
+  "sku": "N-40809",
+  "name": "Festive Gingerbread House",
+  "theme": "seasonal",
+  "sub": "Christmas",
+  "year": 2025,
+  "pieces": 498,
+  "stock": 3,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "76450",
+  "sku": "N-76450",
+  "name": "Book Nook: Hogwarts Express",
+  "theme": "harry-potter",
+  "sub": "Book Nook",
+  "year": 2025,
+  "pieces": 832,
   "stock": 2,
   "gwp": false,
   "reward": false

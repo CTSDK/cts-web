@@ -50,6 +50,8 @@ export const themes: Theme[] = [
   { slug: 'brickheadz', name: { en: 'BrickHeadz', de: 'BrickHeadz' }, mono: 'BH', color: 'var(--orange)' },
   { slug: 'botanicals', name: { en: 'Botanicals', de: 'Botanicals' }, mono: 'BT', color: '#4b7a2e' },
   { slug: 'zelda', name: { en: 'The Legend of Zelda™', de: 'The Legend of Zelda™' }, mono: 'ZE', color: '#2f7f86' },
+  { slug: 'creator', name: { en: 'Creator', de: 'Creator' }, mono: 'CR', color: 'var(--orange)' },
+  { slug: 'pokemon', name: { en: 'Pokémon', de: 'Pokémon' }, mono: 'PO', color: 'var(--mustard)' },
 ];
 
 export interface LegoSet {
