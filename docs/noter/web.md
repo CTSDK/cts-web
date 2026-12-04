@@ -9,6 +9,8 @@ stand-mærke New, sealed / Used på alle sider; 25 tema-cirkler; temaside `/lego
 Swipe på det store billede skifter foto (alle sæt) – testet af Thomas på iPhone. 77257 dele rettet til 287 (kassen).
 **01-12:** 7 nye sæt (i alt **66**, arket og web ens). Fotos på 16 sæt mere (i alt **22** med galleri; 21348 har 3 fotos). Dele rettet efter kassen:
 76451 → 639, 21348 → 3745, 6671142 → 150, 6671145 → 135. Næste: fotos af de øvrige 44 nye sæt.
+**04-12 (app v35):** Thomas kan selv slette, flytte, beskære og dreje fotos i CTS-appen (numrene .01/.02 skifter). Siden opdateres IKKE af sig selv –
+spørg Thomas, om fotos af sæt, der allerede er på siden, er ændret, og hent dem igen fra Drive. Fuld note: `CTSDK/cts-app` → `docs/noter/web.md`.
 **02-12:** fotos af 6 sæt mere (i alt **28**; 77117, 10351, 75373, 10367, 75412, 75400 – 01 forside, 02 bagside, 03/04 skrå); 10367 dele → 1201 (kassen).
 Pile ‹ › på galleriet (kun pc) + piletaster; forrige/næste sæt i temaet på sætsiden; søgefelt + kassebillede (t-01) i kortene på temasiderne;
 LEGO-siden: undertitel "Sealed, retired & complete sets" + ny tekst (EN+DE); temaer alfabetisk; Ninja slettet; tema-fotos Sonic + Icons (Balrog).
