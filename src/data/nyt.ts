@@ -5,7 +5,7 @@
 // Tilføjet 01-12-2026: 30724, 76424, 76451 (BR-mærker) og 76917, 76920, 76934, 76935 (egen samling) fra "Nyt LEGO lager"; dele fra Rebrickable.
 // 01-12-2026: dele rettet efter kassen (Thomas' fotos): 76451 640 → 639, 21348 3747 → 3745, 6671142 → 150, 6671145 → 135.
 // Tilføjet 04-12-2026: 11387, 30718, 30719, 40902, 40911, 5009044, 5009626, 40795, 76470, 40809, 76450 (køb 30-11 og 04-12) fra "Nyt LEGO lager"; dele fra Rebrickable
-// (5009044 findes ikke i Rebrickable → dele ukendt). 40786 lager 1 → 2.
+// 40786 lager 1 → 2. 04-12: Barracuda Seas og Fish Tank har nr. fra kassen: 6550800 (148 dele, Rebrickable = kassen; Brickset 5009044) og 6605178 (150 dele; Brickset/Rebrickable 5009626).
 export interface NytSaet { no: string; sku: string; name: string; theme: string; sub: string; year: number; pieces: number | null; stock: number; gwp: boolean; reward: boolean; gwpMonth?: string }
 export const nyeSaet: NytSaet[] = [
  {
@@ -863,20 +863,20 @@ export const nyeSaet: NytSaet[] = [
   "reward": true
  },
  {
-  "no": "5009044",
-  "sku": "N-5009044",
+  "no": "6550800",
+  "sku": "N-6550800",
   "name": "Barracuda Seas",
   "theme": "promotional",
   "sub": "Insiders Reward",
   "year": 2024,
-  "pieces": null,
+  "pieces": 148,
   "stock": 1,
   "gwp": false,
   "reward": true
  },
  {
-  "no": "5009626",
-  "sku": "N-5009626",
+  "no": "6605178",
+  "sku": "N-6605178",
   "name": "Fish Tank",
   "theme": "promotional",
   "sub": "Insiders Reward",

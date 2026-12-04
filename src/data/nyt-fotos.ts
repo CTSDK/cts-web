@@ -38,6 +38,9 @@ const raa: Record<string, { n: string; w: number; h: number; alt: { en: string; 
   '10367': [...forBag(1600, 1097, 1600, 1112), skraa('03', 1600, 1027, 'front'), skraa('04', 1600, 993, 'back')],
   '75412': [...forBag(1600, 1453, 1600, 1460), skraa('03', 1600, 1260, 'front'), skraa('04', 1600, 1288, 'back')],
   '75400': [...forBag(1600, 1439, 1600, 1418), skraa('03', 1600, 1267, 'front'), skraa('04', 1600, 1222, 'back')],
+  // 04-12-2026: point-gaverne Barracuda Seas og Fish Tank (nr. fra kassen).
+  '6550800': [...forBag(1589, 1600, 1600, 1401), skraa('03', 1558, 1600, 'front'), skraa('04', 1600, 1408, 'back')],
+  '6605178': [...forBag(1600, 1561, 1600, 1345), skraa('03', 1546, 1600, 'front')],
 };
 export const nytFotos = (no: string) =>
   raa[no]?.map((p) => ({ file: `img/lego/${no}/${p.n}.jpg`, thumb: `img/lego/${no}/t-${p.n}.jpg`, w: p.w, h: p.h, alt: p.alt }));
