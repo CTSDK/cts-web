@@ -1,6 +1,8 @@
 # CTS Web – status og næste skridt
 
-Sidst opdateret: 04-12-2026. Live: https://ctsdk.github.io/cts-web/ (seneste udgivelse `d6a1333`, grøn). **77 nye sæt** (arket og web ens), **45 med fotos**.
+Sidst opdateret: 08-12-2026. Live: https://ctsdk.github.io/cts-web/ (seneste udgivelse `442b6e1`, grøn). **79 nye sæt** (arket og web ens), **57 med fotos**.
+**08-12 lagt ud:** 60120 + 71013 (nyt tema Collectible Minifigures; 71013 dele = null, lukket pose), fotos på 12 sæt (60120, 71013, 71814, 71854, 71856, 76304, 43217, 43249, 77076, 77077, 21273, 42204).
+Uskarpe sprunget over: 43217.02, 77076.04, 77077.04, 42204.01 (første foto er derfor forsiden skråt), 71854.03, 60120.03–.05. Spørg Thomas: 71854-navn i arket vs. kassen ("Cole's Mission Mech").
 **04-12 lagt ud:** 11 nye sæt, temaer Creator + Pokémon, tema-fotos HP/BrickHeadz/Icons, fotos på 17 sæt mere (6550800, 6605178 + 15 fra appen). `scripts/tjek-nyt.mjs` tjekker nu også fotos (input "N-xxx antal fotos", arkets kolonne R). Næste: fotos af de øvrige 32 nye sæt. Den fulde, opdaterede note: `CTSDK/cts-app` → `docs/noter/web.md`.
 
 **27-11:** 54 nye, forseglede sæt (lagernumre N-sætnr, data `src/data/nyt.ts`, sider `src/pages/lego/[no].astro`) uden pris/fotos;
@@ -9,7 +11,7 @@ stand-mærke New, sealed / Used på alle sider; 25 tema-cirkler; temaside `/lego
 **30-11:** fotos (kassens forside først, så bagside) på de 6 Speed Champions-sæt – data `src/data/nyt-fotos.ts`, billeder `public/img/lego/<sætnr>/`.
 Swipe på det store billede skifter foto (alle sæt) – testet af Thomas på iPhone. 77257 dele rettet til 287 (kassen).
 **01-12:** 7 nye sæt (i alt **66**, arket og web ens). Fotos på 16 sæt mere (i alt **22** med galleri; 21348 har 3 fotos). Dele rettet efter kassen:
-76451 → 639, 21348 → 3745, 6671142 → 150, 6671145 → 135. Næste: fotos af de øvrige 44 nye sæt.
+76451 → 639, 21348 → 3745, 6671142 → 150, 6671145 → 135. Næste: fotos af de øvrige 22 nye sæt.
 **04-12 (app v35):** Thomas kan selv slette, flytte, beskære og dreje fotos i CTS-appen (numrene .01/.02 skifter). Siden opdateres IKKE af sig selv –
 spørg Thomas, om fotos af sæt, der allerede er på siden, er ændret, og hent dem igen fra Drive. Fuld note: `CTSDK/cts-app` → `docs/noter/web.md`.
 **02-12:** fotos af 6 sæt mere (i alt **28**; 77117, 10351, 75373, 10367, 75412, 75400 – 01 forside, 02 bagside, 03/04 skrå); 10367 dele → 1201 (kassen).
