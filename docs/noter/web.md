@@ -2,7 +2,7 @@
 
 Sidst opdateret: 08-12-2026. Live: https://ctsdk.github.io/cts-web/ (seneste udgivelse `442b6e1`, grøn). **79 nye sæt** (arket og web ens), **57 med fotos**.
 **08-12 lagt ud:** 60120 + 71013 (nyt tema Collectible Minifigures; 71013 dele = null, lukket pose), fotos på 12 sæt (60120, 71013, 71814, 71854, 71856, 76304, 43217, 43249, 77076, 77077, 21273, 42204).
-Uskarpe sprunget over: 43217.02, 77076.04, 77077.04, 42204.01 (første foto er derfor forsiden skråt), 71854.03, 60120.03–.05. Spørg Thomas: 71854-navn i arket vs. kassen ("Cole's Mission Mech").
+Uskarpe sprunget over: 43217.02, 77076.04, 77077.04, 42204.01 (første foto er derfor forsiden skråt), 71854.03, 60120.03–.05. 71854: navnet i arket beholdes (Thomas 08-12); kassen og Brickset skriver kun "Cole's Mission Mech".
 **04-12 lagt ud:** 11 nye sæt, temaer Creator + Pokémon, tema-fotos HP/BrickHeadz/Icons, fotos på 17 sæt mere (6550800, 6605178 + 15 fra appen). `scripts/tjek-nyt.mjs` tjekker nu også fotos (input "N-xxx antal fotos", arkets kolonne R). Næste: fotos af de øvrige 32 nye sæt. Den fulde, opdaterede note: `CTSDK/cts-app` → `docs/noter/web.md`.
 
 **27-11:** 54 nye, forseglede sæt (lagernumre N-sætnr, data `src/data/nyt.ts`, sider `src/pages/lego/[no].astro`) uden pris/fotos;
