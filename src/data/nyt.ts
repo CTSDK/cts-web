@@ -6,6 +6,8 @@
 // 01-12-2026: dele rettet efter kassen (Thomas' fotos): 76451 640 → 639, 21348 3747 → 3745, 6671142 → 150, 6671145 → 135.
 // Tilføjet 04-12-2026: 11387, 30718, 30719, 40902, 40911, 5009044, 5009626, 40795, 76470, 40809, 76450 (køb 30-11 og 04-12) fra "Nyt LEGO lager"; dele fra Rebrickable
 // 40786 lager 1 → 2. 04-12: Barracuda Seas og Fish Tank har nr. fra kassen: 6550800 (148 dele, Rebrickable = kassen; Brickset 5009044) og 6605178 (150 dele; Brickset/Rebrickable 5009626).
+// Tilføjet 08-12-2026: 60120 og 71013 (egen samling) fra "Nyt LEGO lager" (navn/tema/undertema/år/antal fra arket). 60120: 83 dele fra Rebrickable (60120-1).
+// 71013 er én lukket pose med en tilfældig figur (Rebrickable 71013-0 "Random Bag" har ingen dele) – derfor ingen dele (null).
 export interface NytSaet { no: string; sku: string; name: string; theme: string; sub: string; year: number; pieces: number | null; stock: number; gwp: boolean; reward: boolean; gwpMonth?: string }
 export const nyeSaet: NytSaet[] = [
  {
@@ -930,6 +932,30 @@ export const nyeSaet: NytSaet[] = [
   "sub": "Book Nook",
   "year": 2025,
   "pieces": 832,
+  "stock": 2,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "60120",
+  "sku": "N-60120",
+  "name": "Volcano Starter Set",
+  "theme": "city",
+  "sub": "Volcano Explorers",
+  "year": 2016,
+  "pieces": 83,
+  "stock": 1,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "71013",
+  "sku": "N-71013",
+  "name": "Minifigure, Series 16",
+  "theme": "collectible-minifigures",
+  "sub": "Series 16 Minifigures",
+  "year": 2016,
+  "pieces": null,
   "stock": 2,
   "gwp": false,
   "reward": false

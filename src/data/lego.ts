@@ -52,6 +52,7 @@ export const themes: Theme[] = [
   { slug: 'zelda', name: { en: 'The Legend of Zelda™', de: 'The Legend of Zelda™' }, mono: 'ZE', color: '#2f7f86' },
   { slug: 'creator', name: { en: 'Creator', de: 'Creator' }, mono: 'CR', color: 'var(--orange)' },
   { slug: 'pokemon', name: { en: 'Pokémon', de: 'Pokémon' }, mono: 'PO', color: 'var(--mustard)' },
+  { slug: 'collectible-minifigures', name: { en: 'Collectible Minifigures', de: 'Collectible Minifigures' }, mono: 'CM', color: 'var(--mustard)' },
 ];
 
 export interface LegoSet {

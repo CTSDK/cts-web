@@ -57,6 +57,23 @@ const raa: Record<string, { n: string; w: number; h: number; alt: { en: string; 
   '40910': [...forBag(1600, 1234, 1600, 1262), skraa('03', 1600, 1088, 'front'), skraa('04', 1600, 1156, 'back')],
   '30718': [...forBag(1452, 1600, 1424, 1600)],
   '30719': [...forBag(1415, 1600, 1437, 1600)],
+  // 08-12-2026: 5 sæt fra appen (71854.03 uskarp – ikke brugt; 60120.03–.05 er forsiden drejet/oppefra – ikke brugt).
+  '71814': [...forBag(1600, 1436, 1600, 1375), skraa('03', 1600, 998, 'front'), skraa('04', 1600, 1090, 'back')],
+  '71854': [...forBag(1194, 1600, 1206, 1600), skraa('03', 1521, 1600, 'front')],
+  '71856': [...forBag(1600, 1389, 1600, 1361), skraa('03', 1600, 1131, 'front'), skraa('04', 1600, 1065, 'back')],
+  '60120': [...forBag(1600, 1486, 1600, 1440), skraa('03', 1600, 1178, 'front')],
+  '71013': [ // lukket pose, ikke kasse
+    { n: '01', w: 1226, h: 1600, alt: { en: 'The sealed bag, front', de: 'Der versiegelte Beutel, Vorderseite' } },
+    { n: '02', w: 1286, h: 1600, alt: { en: 'The sealed bag, back', de: 'Der versiegelte Beutel, Rückseite' } },
+  ],
+  // 08-12-2026: 7 sæt mere fra appen. Uskarpe – ikke brugt: 43217.02, 77076.04, 77077.04, 42204.01 (forsiden lige på; derfor er 42204's første foto forsiden skråt).
+  '76304': [...forBag(1600, 1137, 1600, 1090), skraa('03', 1600, 961, 'front'), skraa('04', 1600, 953, 'back')],
+  '43217': [...forBag(1159, 1600, 1107, 1600), skraa('03', 1507, 1600, 'back')],
+  '43249': [...forBag(1469, 1600, 1476, 1600), skraa('03', 1600, 1380, 'front'), skraa('04', 1600, 1356, 'back')],
+  '77076': [...forBag(1503, 1600, 1478, 1600), skraa('03', 1600, 1434, 'front')],
+  '77077': [...forBag(1600, 1039, 1600, 1000), skraa('03', 1600, 915, 'front')],
+  '21273': [...forBag(1600, 1154, 1600, 1140), skraa('03', 1600, 1001, 'front'), skraa('04', 1600, 912, 'back')],
+  '42204': [skraa('01', 1600, 873, 'front'), { n: '02', w: 1600, h: 1102, alt: { en: 'The box, back', de: 'Der Karton, Rückseite' } }, skraa('03', 1600, 952, 'back')],
 };
 export const nytFotos = (no: string) =>
   raa[no]?.map((p) => ({ file: `img/lego/${no}/${p.n}.jpg`, thumb: `img/lego/${no}/t-${p.n}.jpg`, w: p.w, h: p.h, alt: p.alt }));
