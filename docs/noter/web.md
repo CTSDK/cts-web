@@ -1,68 +1,110 @@
-# CTS Web – status og næste skridt
+# Område: CTS Web (hjemmeside) – den eneste web-note
 
-Sidst opdateret: 15-12-2026. Live: https://ctsdk.github.io/cts-web/ (seneste udgivelse `24888c9`, grøn). **79 nye sæt** (arket og web ens), **64 med fotos**.
-**15-12 lagt ud:** fotos af 10326, 11387, 75328, 75372, 75399 (3), 75410, 75414; 10367 lager 2; 10326 dele → 4014 (kassen). Næste: fotos af de øvrige 15 nye sæt.
-**08-12 lagt ud:** 60120 + 71013 (nyt tema Collectible Minifigures; 71013 dele = null, lukket pose), fotos på 12 sæt (60120, 71013, 71814, 71854, 71856, 76304, 43217, 43249, 77076, 77077, 21273, 42204).
-Uskarpe sprunget over: 43217.02, 77076.04, 77077.04, 42204.01 (første foto er derfor forsiden skråt), 71854.03, 60120.03–.05. 71854: navnet i arket beholdes (Thomas 08-12); kassen og Brickset skriver kun "Cole's Mission Mech".
-**04-12 lagt ud:** 11 nye sæt, temaer Creator + Pokémon, tema-fotos HP/BrickHeadz/Icons, fotos på 17 sæt mere (6550800, 6605178 + 15 fra appen). `scripts/tjek-nyt.mjs` tjekker nu også fotos (input "N-xxx antal fotos", arkets kolonne R). Næste: fotos af de øvrige 32 nye sæt. Den fulde, opdaterede note: `CTSDK/cts-app` → `docs/noter/web.md`.
+Hjemmeside for hele CTS. Repo `CTSDK/cts-web`. Hovednoten for CTS ligger i `CTSDK/cts-app` → `CLAUDE.md` (cts-app har kun en henvisning hertil).
 
-**27-11:** 54 nye, forseglede sæt (lagernumre N-sætnr, data `src/data/nyt.ts`, sider `src/pages/lego/[no].astro`) uden pris/fotos;
-stand-mærke New, sealed / Used på alle sider; 25 tema-cirkler; temaside `/lego/theme/<slug>/` ved flere sæt. Thomas har set det live.
-**29-11:** 5 nye sæt (i alt 59), søgefelt på LEGO-siden, `scripts/tjek-nyt.mjs`.
-**30-11:** fotos (kassens forside først, så bagside) på de 6 Speed Champions-sæt – data `src/data/nyt-fotos.ts`, billeder `public/img/lego/<sætnr>/`.
-Swipe på det store billede skifter foto (alle sæt) – testet af Thomas på iPhone. 77257 dele rettet til 287 (kassen).
-**01-12:** 7 nye sæt (i alt **66**, arket og web ens). Fotos på 16 sæt mere (i alt **22** med galleri; 21348 har 3 fotos). Dele rettet efter kassen:
-76451 → 639, 21348 → 3745, 6671142 → 150, 6671145 → 135. Næste: fotos af de øvrige 22 nye sæt.
-**04-12 (app v35):** Thomas kan selv slette, flytte, beskære og dreje fotos i CTS-appen (numrene .01/.02 skifter). Siden opdateres IKKE af sig selv –
-spørg Thomas, om fotos af sæt, der allerede er på siden, er ændret, og hent dem igen fra Drive. Fuld note: `CTSDK/cts-app` → `docs/noter/web.md`.
-**02-12:** fotos af 6 sæt mere (i alt **28**; 77117, 10351, 75373, 10367, 75412, 75400 – 01 forside, 02 bagside, 03/04 skrå); 10367 dele → 1201 (kassen).
-Pile ‹ › på galleriet (kun pc) + piletaster; forrige/næste sæt i temaet på sætsiden; søgefelt + kassebillede (t-01) i kortene på temasiderne;
-LEGO-siden: undertitel "Sealed, retired & complete sets" + ny tekst (EN+DE); temaer alfabetisk; Ninja slettet; tema-fotos Sonic + Icons (Balrog).
-Alt lagt ud efter Thomas' "læg det ud"; Thomas har set det live.
-Den fulde note (regler, teknik, fast måde for nyt sæt og fotos) ligger i `CTSDK/cts-app` → `docs/noter/web.md`.
+Status pr. 15-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `24888c9` (15-12) grøn
+(ikke set live af Claude – ctsdk.github.io ikke i netværket).
+- Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **79 nye, forseglede sæt** (lagernumre N-sætnr) uden pris, **64 med fotos**, 15 uden.
+- Fotos sprunget over som uskarpe (derfor "flere fotos i appen end på web" i tjek-nyt): 21348.04, 60445.02, 76450.04, 43217.02, 77076.04, 77077.04,
+  42204.01 (første foto er derfor forsiden skråt), 71854.03, 60120.03–.05, 75399.02.
+- 71854: navnet i arket beholdes ("… & Dragon Zane", Thomas 08-12), selv om kassen og Brickset kun skriver "Cole's Mission Mech".
+- 75373: dele står ikke på kassen (110 fra Rebrickable). Dele rettes efter kassen, når kassen viser et andet tal end Rebrickable.
+- Tema-fotos: Castle (375), Star Wars (Obi-Wan), Games (3845), Bionicle (70783), Sonic, Icons (Balrog 10367, zoomet ind), Harry Potter (Harry fra kassen 76450),
+  BrickHeadz (Luke 40795).
 
-## Sådan er siden NU (bygget, testet og lagt ud)
+## Regler for webarbejdet (Thomas 20-11)
+- **Byg intet før Thomas har sagt ja. Læg intet ud (push til `main`) før Thomas har sagt "læg det ud".** Arbejd på arbejdsgrenen indtil da.
+- **Gør præcis det, der bedes om.** "Fjern teksten bread slicers" = kun de ord, ikke hele teksten (fejl 20-11).
+- Eksempelsider giver **stil**, ikke indhold (fejl 20-11: Claude lavede en "vinylplade" ud fra Stone Groove).
+  "Layout som det første" = **opbygningen** (segl, velkomst, tre afdelinger), ikke den gamle stil (fejl 20-11).
+- **Ingen LEGO.com-billeder/ikoner** (varemærke/ophavsret, juridisk ikke tjekket). Kun Thomas' egne fotos.
+- **eBay-salgsfotos må ikke bruges som designbilleder** (forside/ikoner) – kun i galleriet for det sæt, de viser.
+- Fotos gøres mindre og EXIF/GPS fjernes, før de lægges i `public/img/`.
+- Skærmbilleder sendes fra computer + iPhone. Symmetri på forsiden måles (Playwright), ikke gættes.
 
-**Stil:** hvid/creme baggrund, marineblå menubjælke og bund med farvestriber (blå, sennep, rød, orange).
-Skrift: Anton (overskrifter), Oswald (etiketter), Courier Prime (brødtekst), Playfair Display (magasin-overskrift).
-Inspiration: Stone Groove (stil), rejsemagasin (cover-linjer), LEGO.com (runde ikoner, produktside).
-Farver/skrift: `src/styles/global.css`. Tekster EN+DE: `src/i18n/ui.ts`.
+## Sådan ser siden ud NU
+- **Stil:** næsten hvid baggrund, marineblå menubjælke + bund med farvestriber (blå/sennep/rød/orange), Anton (overskrifter),
+  Oswald (etiketter), Courier Prime (brødtekst), Playfair Display ("Welcome to C T S."). Skrifter ligger på siden selv.
+- **Forside:** magasinlinje øverst ("Copenhagen · Denmark ——— Issue No. 01 · 2026"); seglet (400 px) med to fede tekstfelter på hver side
+  ("About CTS · N°01 – A small Danish business…" / "Found · Restored · Passed on – We find them…").
+  Under: symmetrisk rombe (370 px fra midten alle veje): **LEGO** venstre, **Retro Design** højre, "Welcome to C T S." + farvestriber i midten,
+  **Copenhagen Services** nederst. Runde billedvinduer med hvid "+"-knap:
+  LEGO = Thomas' foto af **borg 375** (æskens forside), Retro = Thomas' **teak-lampe** (vinduet retoucheret til tapet), Services = marineblå + by-ikon.
+  Retro-tekst: "Lamps, furniture and other Scandinavian classics." Ingen "Choose a department".
+- **LEGO-siden** (`/lego/`): grå boks "Themes" med 28 runde tema-cirkler i alfabetisk rækkefølge. Mærket viser antal sæt ("1 SET" / "13 SETS"); 1 sæt → sættets side,
+  flere → **temaside** `/lego/theme/<slug>/` (kort med nr., navn, stand-mærke, pris). Foto-cirkler: Castle (375), Star Wars (Obi-Wan), Games (3845), Bionicle (70783), Sonic, Icons (Balrog);
+  resten farve + forbogstaver. Tomme temaer nedtonet "Coming soon". Nye temaer 27-11: Ideas, Promotional, Icons, City, Speed Champions, Ninjago, DC Super Heroes,
+  Disney, Fortnite, Minecraft, Sonic, Seasonal, Technic, BrickHeadz.
+- **Stand-mærke** på alle salgssider: "New, sealed" / "Neu & OVP" (sennep) eller "Used" / "Gebraucht". Nye sæt: "In stock – x copies", "Factory sealed – never opened",
+  felterne Dele/Minifigurer skjules, når de ikke kendes. Tekst kun fakta (ingen opfundet salgstekst).
+- **Salgsside 75135 Obi-Wan's Jedi Interceptor** (`/lego/75135/`), opbygning som LEGO.com-produktside:
+  pris **€60** (Thomas 20-11), stand 9/10, 215 dele, 2016, minifigurer Obi-Wan Kenobi + R4-P17, SKU 261118-75135.
+  Galleri med **9 fotos** (Drive 261118-75135.01–.09, æskens forside først, skæve drejet), salgstekst EN+DE, "What's included", specifikationer.
+  **Købsknap grå** ("Buying here – coming soon"). Kilder: cts-app → Lager/Indkøb (stand, æske-note), "261118 Sortering" (alle dele fundet).
+  215 dele/2016 = Claudes viden, passer med arket (ikke slået op).
+- **Salgsside 3845 Wild Wool / Shave a Sheep** (`/lego/3845/`, lagt ud 20-11): pris **€15** (Thomas), stand 9/10, 118 dele (talt fra den rene sorteringsliste),
+  2010, tema Games, ingen undertema, minifigurer "–". Galleri 4 fotos: Thomas' foto sendt i samtalen (forside) + Drive 261118-3845.01–.03.
+  Tekst EN+DE: brætspil 2–4 spillere, 5+, 10–15 min. (fra æsken), sæt/ulv/terning bygges selv; med: alle 118 dele, LEGO-terning, byggevejledning,
+  spilleregler, original æske. Kilder: Indkøb (stand 9, æske Ja, vejledning ✓, komplet ✓, "Alt er fint"), DB (Games, 2010). Købsknap grå.
+  Thomas sagde "fotos kommer" – kun de 3 i Drive pr. 20-11; flere fotos → sæt dem i galleriet.
+- **Salgsside 70783 Protector of Fire** (`/lego/70783/`, lagt ud 22-11): pris **€30** (Thomas), stand 7/10 (kun pga. kassen: revnet, hul, repareret), 63 dele, 2015,
+  ingen minifigurer. Poser nye og uåbnede, vejledning som ny, Skull Spider med. Galleri 3 fotos fra Drive (261118-70783.01–.03, kassens forside først). Tekst EN+DE. Købsknap grå.
+  "Checked piece by piece" står fast på alle salgssider – Thomas har sagt, det er fint (også for 70783).
+- Skabelonen tåler nu sæt uden undertema og uden minifigurer (`subtheme?`, "–").
+- **Retro, Services, Privatliv:** simpel "coming soon"-side i ny stil. Kontakt: "CTS mail – coming soon".
 
-**Forside** (`src/components/views/Home.astro`, `src/components/Doors.astro`):
-- Magasinlinje øverst: "Copenhagen · Denmark ——— Issue No. 01 · 2026".
-- Seglet (400 px) i midten med to tekstfelter på hver side (stor, fed tekst):
-  venstre "About CTS · N°01 – A small Danish business…", højre "Found · Restored · Passed on – We find them…".
-- Rombe, symmetrisk (370 px fra midten alle veje): LEGO venstre, Retro højre, "Welcome to C T S." + farvestriber i midten, Copenhagen Services nederst.
-- Runde billedvinduer med "+"-knap: LEGO = foto af borg 375 (Thomas' foto), Retro = Thomas' teak-lampe (vindue retoucheret til tapet), Services = marineblå med by-ikon.
-- Retro-tekst: "Lamps, furniture and other Scandinavian classics." (brødskærere fjernet).
-- Ingen "Choose a department"-overskrift (fjernet efter ønske).
+**Funktioner (lagt ud 02-12; Thomas har set det live og siger det virker):**
+- **Galleri:** pile ‹ › på det store billede **kun på pc** (mus) + piletasterne; telefon/tablet: swipe som før.
+- **Temasider:** kassens forside (t-01) i højre side af hvert kort (kun sæt med fotos) + **søgefelt** (nr., navn, undertema).
+- **Sætside:** linje under stien "‹ forrige sæt · 3 of 4 · Tema · næste sæt ›" (rundt fra sidste til første; samme rækkefølge som temasiden; kun navne på pc;
+  ikke på sæt, der er alene i temaet). Thomas så én gang pilene forsvinde på sidste Harry Potter-sæt – kunne ikke genskabes (alle 14 HP/SC-sider ok); Thomas: "glitch".
+- **LEGO-siden:** undertitel "SEALED, RETIRED & COMPLETE SETS" (DE "Versiegelte, ausgelaufene & vollständige Sets"); tekst: "Factory-sealed sets and used,
+  complete sets – many of them retired. Every used set is sorted and checked…"; forsiden: "Sealed, retired & complete sets – used sets checked piece by piece."
+- **Temaer i alfabetisk rækkefølge** (efter navnet på sidens sprog, ™ ignoreres; "The Legend of Zelda" under T). Temaet **Ninja slettet** (tomt, forvekslet med Ninjago).
+- **Tema-fotos:** Sonic (Thomas' foto, Sonic i ringen) og Icons (Balrog 10367, valgt af Thomas frem for Sherlock). Filer `public/img/lego/themes/sonic.jpg`, `icons.jpg` (480 px).
 
-**LEGO-siden** (`src/components/views/Lego.astro`, data i `src/data/lego.ts`): undertitel "Sealed, retired & complete sets", søgefelt,
-grå boks "Themes" med 28 runde tema-cirkler i **alfabetisk rækkefølge** (sorteres i Lego.astro efter navnet på sidens sprog).
-Foto-cirkler: Castle (375), Star Wars (Obi-Wan), Games (3845), Bionicle (70783), Sonic, Icons (Balrog) – Thomas' egne fotos, 480 px i `public/img/lego/themes/`.
-Øvrige: farvecirkel med forbogstaver; tomme temaer nedtonet "Coming soon". Temaside `LegoTheme.astro`: søgefelt + kort med kassens forside.
-Sætside `LegoSet.astro`: forrige/næste sæt i temaet; galleri med pile (pc) og swipe (telefon).
+## Teknik
+- Repo **CTSDK/cts-web**, Astro 7.4.13, `base: /cts-web`. Push til `main` → GitHub Actions bygger og udgiver (Pages = GitHub Actions, slået til 20-11).
+- Filer: tekster `src/i18n/ui.ts`; stil `src/styles/global.css`; forside `src/components/views/Home.astro` + `src/components/Doors.astro`;
+  LEGO `src/components/views/Lego.astro`, sæt-side `LegoSet.astro`, **data `src/data/lego.ts`** (temaer + sæt; nyt sæt = nyt objekt).
+  **Nyt sæt (fast måde, 20-11):** data fra Indkøb + DB + ren sorteringsliste (antal dele); fotos fra Drive `CTS/Lager/<købsdato>/` (download via Drive-forbindelsen),
+  1600 px + miniature 240 px, EXIF fjernet (PIL `exif_transpose`); objekt i `sets` + `set`/`photo` på temaet; kopiér `src/pages/lego/75135.astro` og `de/lego/75135.astro`
+  med nyt nummer; `npm run build`; Playwright-skærmbilleder pc + iPhone; push arbejdsgren → "læg det ud" → push til `main`.
+  Billeder: `public/img/lego/75135/`, `public/img/lego/3845/`, `public/img/lego/themes/`, `public/img/retro/`.
+- **Fotos til nye sæt (fast måde, 30-11):** Thomas tager fotos i appen → Drive `CTS/Lager/Nyt LEGO/<lagernr>/<lagernr>.NN.jpg` (mappe-id `1aIckVJW8-O4KfkJ1SgoJWLf8c5E6CX3y`).
+  Claude henter (hjælpe-agent, laver også oversigtsbillede) → viser Thomas → tjekker nr./dele på kassen mod `nyt.ts` → **kassens forside altid først** (Thomas 30-11),
+  så bagside → `public/img/lego/<sætnr>/01.jpg, 02.jpg` + `t-01/t-02` (1600/240 px, EXIF væk) → én linje pr. sæt i `src/data/nyt-fotos.ts` (bredde/højde) → build → skærmbilleder.
+  Appens rækkefølge (.01/.02) er ikke altid forside først – tjek hver gang. Fra app v35 (04-12) kan Thomas selv slette, flytte, beskære og dreje fotos i appen
+  (numrene skifter) → siden opdateres IKKE af sig selv; spørg Thomas, om fotos af sæt, der allerede er på siden, er ændret, og hent dem igen.
+- **Nye sæt (27-11):** data genereret i `src/data/nyt.ts` (fra arket "Nyt LEGO lager": Rebrickable navn/år/dele, Brickset tema, antal = købt) → lægges ind i `sets`
+  i `lego.ts`; sider via `src/pages/lego/[no].astro` + `de/lego/[no].astro`; temaside `LegoTheme.astro` + `lego/theme/[slug].astro`. Antal på lager: se "Rutine" nedenfor.
 
-**Salgsside 75135 Obi-Wan's Jedi Interceptor** (`src/components/views/LegoSet.astro`, `/lego/75135/`):
-- Pris **€60** (sat af Thomas). Stand 9/10, 215 dele, 2016, minifigurer Obi-Wan Kenobi + R4-P17.
-- Galleri med 9 fotos fra Drive (261118-75135.01–.09), æskens forside først. Klik på små billeder skifter.
-- Salgstekst EN+DE, "What's included", specifikationer, SKU 261118-75135.
-- Købsknap er grå: "Buying here – coming soon".
-- Kilder: cts-app → Lager/Indkøb (stand, note om æske), "261118 Sortering" (alle dele fundet).
-
-**Salgsside 3845 Wild Wool / Shave a Sheep** (`/lego/3845/`, lagt ud 20-11): pris **€15** (Thomas), stand 9/10, 118 dele, 2010, ingen minifigurer ("–").
-Galleri 4 fotos (Thomas' forside-foto + Drive 261118-3845.01–.03). Tekst EN+DE (brætspil 2–4 spillere, 5+, 10–15 min. fra æsken). Købsknap grå.
-Ikke set live (Claudes miljø kan ikke åbne github.io) – Thomas tjekker.
-
-**Salgsside 70783 Protector of Fire** (`/lego/70783/`, lagt ud 22-11): pris **€30** (Thomas), stand 7/10 (kun pga. kassen: revnet, hul, repareret), 63 dele, 2015, ingen minifigurer.
-Poser nye og uåbnede, vejledning som ny, Skull Spider med. Galleri 3 fotos fra Drive (261118-70783.01–.03, kassens forside først). Tekst EN+DE. Købsknap grå.
-"Checked piece by piece" står fast på alle salgssider – Thomas har sagt, det er fint (også for 70783).
-
-**Andet:** Retro-, Services- og Privatlivssiderne har endnu den simple "coming soon"-opbygning i ny stil.
-Kontakt: "CTS mail – coming soon".
+## Rutine: nye LEGO-sæt og lager på web (Thomas 29-11: "A og 1")
+Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige efter. Thomas siger stadig **"læg det ud"** – intet lægges ud automatisk.
+1. **Når Claude skriver nye sæt i arket** (Nyt LEGO køb/lager): websiden laves i **samme opgave** (med i det samlede forslag til Thomas).
+2. **Ved hver ny samtale:** Claude læser `'Nyt LEGO lager'!A3:A`, `I3:I` og `R3:R` (Lagernr., På lager, Fotos) → skriver "N-xxxx antal fotos" pr. linje i en fil i scratchpad →
+   `node scripts/tjek-nyt.mjs <fil>` i `cts-web`. Script ændrer intet; viser *mangler på web*, *på web men ikke i arket*, *antal forskelligt / UDSOLGT*
+   og (fra 04-12) **fotos i appen, men ikke på web** → foreslå at lægge dem på (fast måde ovenfor). "Flere fotos i appen end på web" er ofte med vilje
+   (uskarpe springes over: 21348.04, 60445.02, 76450.04). 04-12 manglede 15 sæt fotos på web, fordi tjekket ikke så på fotos – derfor udvidet.
+   Ingen forskelle → sig det i én linje og fortsæt med dagens opgave. Forskelle → fortæl Thomas og foreslå rettelsen.
+   (Køb lavet i appen går direkte i arket – derfor tjekket ved start.)
+3. **Fast fremgangsmåde for rettelsen:** nyt sæt → nyt objekt i `src/data/nyt.ts` (navn/år/tema/undertema/antal fra arket, dele fra Rebrickable API,
+   `gwp` = Brickset "Gift with Purchase", `reward` = "Insiders Reward", `gwpMonth` "ÅÅÅÅ-MM" = købsdato for gaver); nyt tema → cirkel i `themes` i `lego.ts`.
+   Salg → ret `stock`. **Udsolgt (0):** Thomas vælger første gang, om sættet vises som udsolgt eller fjernes – skriv valget her.
+   Så `npm run build` → skærmbilleder pc + iPhone → push arbejdsgren → Thomas "læg det ud" → `main`.
 
 ## NÆSTE (forslag – kræver Thomas' ja)
-1. Fotos af kasserne til de øvrige 38 nye sæt (Thomas tager dem i appen) → galleri, fast måde i cts-app → web.md. Priser først når sættene er udgået (mål ≥ vejl. +30 %).
-2. Flere tema-fotos (Thomas' egne fotos af kasser) – prøver først. Købsknapper (eBay-links eller webshop).
-3. Antal på lager og nye sæt: rutine fra 29-11 – `scripts/tjek-nyt.mjs` ved hver samtale (se cts-app → docs/noter/web.md → "Rutine").
-4. Retro Design-siden, CTS-mail, Copenhagen Services, eget domæne, webshop.
+1. **Fotos af kasserne** til de øvrige 15 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
+   hjælpe-agent henter fra Drive, laver 01/02(/03/04) + oversigt, tjekker nr./dele på kassen). Når Thomas siger "læg dem ud", må de lægges ud.
+2. Flere tema-fotos fra Thomas' egne fotos af kasserne (som Sonic/Icons) – Thomas sender, Claude viser prøver først.
+3. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).
+4. Retro Design-siden, CTS-mail, Copenhagen Services, eget domæne, webshop (se plan).
+
+## Plan (langsigtet, uændret)
+- Katalog: LEGO + Retro fra arkene (kun offentlige kolonner – aldrig indkøbspris/noter). Fotos fra Drive kopieres til siden (Drive-fotos må ikke deles "alle med linket").
+- eBay-salg registreres automatisk i arket (idé i okonomi.md).
+- **Webshop** (når CVR m.m. er på plads): arket er "sandheden". Mod dobbeltsalg: kunden betaler/reserverer → Thomas fjerner sættet fra eBay →
+  **først derefter ordrebekræftelse**; vinder eBay kapløbet → webordre annulleres + refunderes. Betaling via tjeneste med egen betalingsside
+  (Stripe/Shopify/MobilePay – **ikke tjekket**). Skal undersøges: handelsbetingelser, moms, fragt, eBays straf for annullering (ikke tjekket).
+- Sikkerhed: statisk side, ingen cookies/sporing, kortdata kun hos betalingstjenesten, regnearket aldrig offentligt, ingen nøgler i repo,
+  to-trins-login på GitHub + CTS-Google (**ukendt om slået til – spørg Thomas**).
