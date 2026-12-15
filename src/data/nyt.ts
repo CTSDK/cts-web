@@ -185,7 +185,7 @@ export const nyeSaet: NytSaet[] = [
   "theme": "icons",
   "sub": "Modular Buildings Collection",
   "year": 2023,
-  "pieces": 4015,
+  "pieces": 4014,
   "stock": 2,
   "gwp": false,
   "reward": false
@@ -234,7 +234,7 @@ export const nyeSaet: NytSaet[] = [
   "sub": "The Lord of the Rings",
   "year": 2025,
   "pieces": 1201,
-  "stock": 3,
+  "stock": 2,
   "gwp": false,
   "reward": false
  },

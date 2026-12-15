@@ -74,6 +74,14 @@ const raa: Record<string, { n: string; w: number; h: number; alt: { en: string; 
   '77077': [...forBag(1600, 1039, 1600, 1000), skraa('03', 1600, 915, 'front')],
   '21273': [...forBag(1600, 1154, 1600, 1140), skraa('03', 1600, 1001, 'front'), skraa('04', 1600, 912, 'back')],
   '42204': [skraa('01', 1600, 873, 'front'), { n: '02', w: 1600, h: 1102, alt: { en: 'The box, back', de: 'Der Karton, Rückseite' } }, skraa('03', 1600, 952, 'back')],
+  // 15-12-2026: 7 sæt fra appen (75399.02 – forsiden skråt – uskarp, ikke brugt).
+  '10326': [...forBag(1600, 1421, 1600, 1447), skraa('03', 1600, 1209, 'front'), skraa('04', 1600, 1172, 'back')],
+  '11387': [...forBag(1600, 1208, 1600, 1149), skraa('03', 1600, 1013, 'front'), skraa('04', 1600, 999, 'back')],
+  '75328': [...forBag(910, 1600, 904, 1600), skraa('03', 1600, 812, 'front'), skraa('04', 1600, 799, 'back')],
+  '75372': [...forBag(1600, 1546, 1600, 1516), skraa('03', 1600, 1226, 'front'), skraa('04', 1600, 1274, 'back')],
+  '75399': [...forBag(1600, 886, 1600, 884), skraa('03', 1600, 860, 'back')],
+  '75410': [...forBag(1600, 1191, 1600, 1184), skraa('03', 1600, 970, 'front'), skraa('04', 1600, 981, 'back')],
+  '75414': [...forBag(1600, 1185, 1600, 1186), skraa('03', 1600, 945, 'front'), skraa('04', 1600, 1022, 'back')],
 };
 export const nytFotos = (no: string) =>
   raa[no]?.map((p) => ({ file: `img/lego/${no}/${p.n}.jpg`, thumb: `img/lego/${no}/t-${p.n}.jpg`, w: p.w, h: p.h, alt: p.alt }));
