@@ -8,6 +8,8 @@
 // 40786 lager 1 → 2. 04-12: Barracuda Seas og Fish Tank har nr. fra kassen: 6550800 (148 dele, Rebrickable = kassen; Brickset 5009044) og 6605178 (150 dele; Brickset/Rebrickable 5009626).
 // Tilføjet 08-12-2026: 60120 og 71013 (egen samling) fra "Nyt LEGO lager" (navn/tema/undertema/år/antal fra arket). 60120: 83 dele fra Rebrickable (60120-1).
 // 71013 er én lukket pose med en tilfældig figur (Rebrickable 71013-0 "Random Bag" har ingen dele) – derfor ingen dele (null).
+// Tilføjet 23-12-2026: 11373 og 40693 (køb 21-12) fra "Nyt LEGO lager"; dele fra Rebrickable (40693: 270, Brickset skriver 269). 10354 lager 1 → 2.
+// 40693 var gave med 10333 i juni 2024 (Brickset) – derfor gwpMonth 2024-06 og ikke købsdatoen.
 export interface NytSaet { no: string; sku: string; name: string; theme: string; sub: string; year: number; pieces: number | null; stock: number; gwp: boolean; reward: boolean; gwpMonth?: string }
 export const nyeSaet: NytSaet[] = [
  {
@@ -222,7 +224,7 @@ export const nyeSaet: NytSaet[] = [
   "sub": "The Lord of the Rings",
   "year": 2025,
   "pieces": 2017,
-  "stock": 1,
+  "stock": 2,
   "gwp": false,
   "reward": false
  },
@@ -235,6 +237,18 @@ export const nyeSaet: NytSaet[] = [
   "year": 2025,
   "pieces": 1201,
   "stock": 2,
+  "gwp": false,
+  "reward": false
+ },
+ {
+  "no": "11373",
+  "sku": "N-11373",
+  "name": "The Lord of the Rings: Sauron's Helmet",
+  "theme": "icons",
+  "sub": "The Lord of the Rings",
+  "year": 2026,
+  "pieces": 538,
+  "stock": 1,
   "gwp": false,
   "reward": false
  },
@@ -815,6 +829,19 @@ export const nyeSaet: NytSaet[] = [
   "stock": 4,
   "gwp": false,
   "reward": false
+ },
+ {
+  "no": "40693",
+  "sku": "N-40693",
+  "name": "Fell Beast",
+  "theme": "icons",
+  "sub": "The Lord of the Rings",
+  "year": 2024,
+  "pieces": 270,
+  "stock": 1,
+  "gwp": true,
+  "reward": false,
+  "gwpMonth": "2024-06"
  },
  {
   "no": "30718",
