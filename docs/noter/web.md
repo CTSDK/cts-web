@@ -2,9 +2,9 @@
 
 Hjemmeside for hele CTS. Repo `CTSDK/cts-web`. Hovednoten for CTS ligger i `CTSDK/cts-app` → `CLAUDE.md` (cts-app har kun en henvisning hertil).
 
-Status pr. 15-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `24888c9` (15-12) grøn
-(ikke set live af Claude – ctsdk.github.io ikke i netværket).
-- Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **79 nye, forseglede sæt** (lagernumre N-sætnr) uden pris, **64 med fotos**, 15 uden.
+Status pr. 23-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse 23-12 (40761, 40893) tjekket live af Claude.
+ctsdk.github.io er nu i netværket → **åbn de nye sider live efter hver udlægning** (EN + DE, rigtigt antal).
+- Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **83 nye, forseglede sæt** (lagernumre N-sætnr) uden pris, **64 med fotos**, 19 uden.
 - Fotos sprunget over som uskarpe (derfor "flere fotos i appen end på web" i tjek-nyt): 21348.04, 60445.02, 76450.04, 43217.02, 77076.04, 77077.04,
   42204.01 (første foto er derfor forsiden skråt), 71854.03, 60120.03–.05, 75399.02.
 - 71854: navnet i arket beholdes ("… & Dragon Zane", Thomas 08-12), selv om kassen og Brickset kun skriver "Cole's Mission Mech".
@@ -89,12 +89,12 @@ Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige ef
    Ingen forskelle → sig det i én linje og fortsæt med dagens opgave. Forskelle → fortæl Thomas og foreslå rettelsen.
    (Køb lavet i appen går direkte i arket – derfor tjekket ved start.)
 3. **Fast fremgangsmåde for rettelsen:** nyt sæt → nyt objekt i `src/data/nyt.ts` (navn/år/tema/undertema/antal fra arket, dele fra Rebrickable API,
-   `gwp` = Brickset "Gift with Purchase", `reward` = "Insiders Reward", `gwpMonth` "ÅÅÅÅ-MM" = købsdato for gaver); nyt tema → cirkel i `themes` i `lego.ts`.
+   `gwp` = Brickset "Gift with Purchase", `reward` = "Insiders Reward", `gwpMonth` "ÅÅÅÅ-MM" = købsdato for gaver; er gaven købt af en privat: første måned ifølge Brickset); nyt tema → cirkel i `themes` i `lego.ts`.
    Salg → ret `stock`. **Udsolgt (0):** Thomas vælger første gang, om sættet vises som udsolgt eller fjernes – skriv valget her.
    Så `npm run build` → skærmbilleder pc + iPhone → push arbejdsgren → Thomas "læg det ud" → `main`.
 
 ## NÆSTE (forslag – kræver Thomas' ja)
-1. **Fotos af kasserne** til de øvrige 15 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
+1. **Fotos af kasserne** til de øvrige 19 nye sæt (bl.a. 10354, 11373, 40693, 40761, 40893) → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
    hjælpe-agent henter fra Drive, laver 01/02(/03/04) + oversigt, tjekker nr./dele på kassen). Når Thomas siger "læg dem ud", må de lægges ud.
 2. Flere tema-fotos fra Thomas' egne fotos af kasserne (som Sonic/Icons) – Thomas sender, Claude viser prøver først.
 3. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).
