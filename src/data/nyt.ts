@@ -10,6 +10,7 @@
 // 71013 er én lukket pose med en tilfældig figur (Rebrickable 71013-0 "Random Bag" har ingen dele) – derfor ingen dele (null).
 // Tilføjet 23-12-2026: 11373 og 40693 (køb 21-12) fra "Nyt LEGO lager"; dele fra Rebrickable (40693: 270, Brickset skriver 269). 10354 lager 1 → 2.
 // 40693 var gave med 10333 i juni 2024 (Brickset) – derfor gwpMonth 2024-06 og ikke købsdatoen.
+// Tilføjet 23-12-2026: 40761 og 40893 (køb 20-12) – gaver med 10354 (april + september 2025) og 11377 (juni + august-september 2026) ifølge Brickset; gwpMonth = første måned.
 export interface NytSaet { no: string; sku: string; name: string; theme: string; sub: string; year: number; pieces: number | null; stock: number; gwp: boolean; reward: boolean; gwpMonth?: string }
 export const nyeSaet: NytSaet[] = [
  {
@@ -842,6 +843,32 @@ export const nyeSaet: NytSaet[] = [
   "gwp": true,
   "reward": false,
   "gwpMonth": "2024-06"
+ },
+ {
+  "no": "40761",
+  "sku": "N-40761",
+  "name": "The Lord of the Rings: Sméagol & Déagol",
+  "theme": "icons",
+  "sub": "The Lord of the Rings",
+  "year": 2025,
+  "pieces": 181,
+  "stock": 1,
+  "gwp": true,
+  "reward": false,
+  "gwpMonth": "2025-04"
+ },
+ {
+  "no": "40893",
+  "sku": "N-40893",
+  "name": "Grond",
+  "theme": "icons",
+  "sub": "The Lord of the Rings",
+  "year": 2026,
+  "pieces": 307,
+  "stock": 1,
+  "gwp": true,
+  "reward": false,
+  "gwpMonth": "2026-06"
  },
  {
   "no": "30718",
